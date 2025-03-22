@@ -20,6 +20,12 @@
         "vite": "^5.0"
     },
     "dependencies": {
+        "@inertiajs/inertia": "^0.11.1",
+        "@inertiajs/inertia-react": "^0.8.1",
+        "antd": "^5.24.4",
+        "bootstrap": "^5.3.3",
+        "lucide-react": "^0.483.0",
+        "react-pro-sidebar": "^1.1.0",
         "tw-elements-react": "^1.0.0-alpha2"
     }
 }
