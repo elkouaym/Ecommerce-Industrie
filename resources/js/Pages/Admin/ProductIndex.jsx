@@ -1,24 +1,29 @@
 import React from 'react';
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { toast, ToastContainer } from 'react-toastify';
 
 const ProductIndex = ({ products = [] }) => {
     const deleteProduct = (id) => {
         if (confirm('Are you sure you want to delete this product?')) {
             router.delete(route('admin.products.destroy', id));
+            toast.error("Product Deleted Successfuly!");
         }
     };
+          const {auth} = usePage().props;
+    
 
     return (
-        <AdminLayout>
-        <div className="max-w-4xl mx-auto p-6 bg-white shadow-md rounded-lg">
-            <h1 className="text-2xl font-bold mb-4">Manage Products</h1>
+        <AdminLayout auth={auth}>
+                <ToastContainer />
+        <div className="mx-auto p-6  shadow-md rounded-lg">
+            <h1 className="text-center font-bold mb-4">Manage Products</h1>
 
             <Link
                 href={route('admin.products.create')}
                 className="bg-blue-600 text-white px-4 py-2 rounded inline-block mb-4"
             >
-                + Create Product
+                 Create Product
             </Link>
 
             <div className="overflow-x-auto">

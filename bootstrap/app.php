@@ -14,6 +14,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
+            // \App\Http\Middleware\CheckAdminRole::class,
+        ]);
+        
+        $middleware->alias([
+            'check.admin.role' => \App\Http\Middleware\CheckAdminRole::class,
         ]);
 
         //

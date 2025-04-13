@@ -1,12 +1,14 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import React from "react";
-import { useForm } from "@inertiajs/react";
+import { useForm, usePage } from "@inertiajs/react";
 import { Button, Input, Table } from "antd";
+import { toast, ToastContainer } from 'react-toastify';
 
 const Index = ({ products }) => {
   const { data, setData, put, processing, errors } = useForm({
     quantity: 0, // Default quantity value, can be set dynamically based on the selected product
   });
+  const {auth} = usePage().props;
 
   const handleUpdateStock = (productId, quantity) => {
     // Set the form data for quantity
@@ -15,20 +17,21 @@ const Index = ({ products }) => {
     // Use PUT request to update stock using Inertia's put function
     put(route("admin.stock.update", productId), {
       onSuccess: () => {
-        // Handle success if needed (e.g., show a success message)
+        toast.success("Stock Updated successfully.");
       },
       onError: () => {
-        // Handle error if needed
+        toast.error("Something went wrong.");
       },
     });
   };
 
   return (
-    <AdminLayout>
+    <AdminLayout auth={auth} >
       <div className="container">
-        <h1>Stock Management</h1>
+      <ToastContainer />
+        <h1 className="text-center m-3">Stock Management</h1>
 
-        <Table
+        <Table 
           dataSource={products}
           rowKey="id"
           columns={[

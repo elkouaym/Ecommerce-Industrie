@@ -1,92 +1,272 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { Head, Link } from '@inertiajs/react';
+import { toast, ToastContainer } from 'react-toastify';
+import { ShoppingCart,ArrowRight , Heart, Eye } from 'lucide-react';
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head } from '@inertiajs/react';
-import Card from '@/Components/Card';
-import Chart from '@/Components/Chart';
+import Home from '@/Components/Home';
+import Features from '@/Components/Features';
+import { addToCart } from '@/features/cart/cartSlice';
+import { incrementCartCount } from '@/features/cart/cartCounterSlice';
+import { addToWishlist, removeFromWishlist } from '@/features/wishlist/wishSlice';
+import { incrementWishCount } from '@/features/wishlist/wishCounterSlice';
+import { useState } from 'react';
+import Testimonial from '@/Components/Testemonials';
 
-export default function Dashboard({ auth }) {
-    return (
-        <AuthenticatedLayout
-            user={auth.user}
-        >
-            <Head title="Dashboard" />
+import video1 from "../Assest/Bosch_Company_Overview.mp4";
+import video2 from "../Assest/INGCO_Rotary_hammer_RH150028.mp4";
+import Aos from 'aos';
+import 'aos/dist/aos.css';
+import { useEffect } from 'react';
+import BackToTopButton from '@/Components/BackToTopButton';
+import ZedBot from '@/Components/ZedBot';
+import Accordion from '@/Components/Accordion';
 
-            <div className="py-12">
-                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    <div className="p-6 text-gray-900">Welcome back, <strong>{auth.user.name}</strong> ! We've missed you. 👋</div>
-                    <div className="grid gap-4">
-                        <Card className="row-start-2" title="Sales" badge="NEW" stat="14%" statDesc="Since yesterday"><p className="mb-4 text-base text-neutral-600 dark:text-neutral-200">
-                            Some quick example text to build on the card title and make up the
-                            bulk of the card's content.
-                        </p></Card>
-                        <Card className="row-start-2" title="Users"><p className="mb-4 text-base text-neutral-600 dark:text-neutral-200">
-                            Some quick example text to build on the card title and make up the
-                            bulk of the card's content.
-                        </p></Card>
-                        <Card className="row-start-2" title="Expenses"><p className="mb-4 text-base text-neutral-600 dark:text-neutral-200">
-                            Some quick example text to build on the card title and make up the
-                            bulk of the card's content.
-                        </p></Card>
-                    </div>
 
-                    <div className="mt-4 bg-white p-6 overflow-hidden shadow-sm sm:rounded-lg">
-                        <Chart type={"bar"} data={{
-                            labels: [
-                                "Monday",
-                                "Tuesday",
-                                "Wednesday",
-                                "Thursday",
-                                "Friday",
-                                "Saturday",
-                                "Sunday",
-                            ],
-                            datasets: [
-                                {
-                                    label: "Traffic",
-                                    data: [2112, 2343, 2545, 3423, 2365, 1985, 987],
-                                },
-                            ],
-                        }} /></div><div className="mt-4 bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                        <div className="flex flex-col">
-                            <div className="overflow-x-auto sm:-mx-6 lg:-mx-8">
-                                <div className="inline-block min-w-full py-2 sm:px-6 lg:px-8">
-                                    <div className="overflow-hidden">
-                                        <table className="min-w-full text-left text-sm font-light">
-                                            <thead className="border-b font-medium dark:border-neutral-500">
-                                                <tr>
-                                                    <th scope="col" className="px-6 py-4">#</th>
-                                                    <th scope="col" className="px-6 py-4">First</th>
-                                                    <th scope="col" className="px-6 py-4">Last</th>
-                                                    <th scope="col" className="px-6 py-4">Handle</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr className="border-b border-primary-200 bg-primary-100 text-neutral-800">
-                                                    <td className="whitespace-nowrap px-6 py-4 font-medium">1</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">Mark</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">Otto</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">@mdo</td>
-                                                </tr>
-                                                <tr className="border-b border-secondary-200 bg-secondary-100 text-neutral-800">
-                                                    <td className="whitespace-nowrap px-6 py-4 font-medium">2</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">Jacob</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">Thornton</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">@fat</td>
-                                                </tr>
-                                                <tr className="border-b border-success-200 bg-success-100 text-neutral-800">
-                                                    <td className="whitespace-nowrap px-6 py-4 font-medium">3</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">Larry</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">Wild</td>
-                                                    <td className="whitespace-nowrap px-6 py-4">@twitter</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+export default function Dashboard({ auth, topProducts, categories }) {
+  useEffect(() => {
+    Aos.init({
+      duration: 2000,  
+      once: true,    
+    });
+  }, []);
+
+  const dispatch = useDispatch();
+  const wishlist = useSelector((state) => state.rw.wishlist);
+
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product));
+    dispatch(incrementCartCount()); 
+    toast.success(`${product.name} added to cart successfully!`, {
+      position: 'top-left',
+      autoClose: 2000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      theme: 'light',
+    });
+  };
+  const handleAddToWishlist = (product) => {
+    dispatch(addToWishlist(product));
+    dispatch(incrementWishCount()); 
+    toast.success(`${product.name} added to wishlist!`, {
+      position: 'top-right',
+      autoClose: 2000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      theme: 'light',
+    });
+  };
+
+  const styles = {
+    productCard: {
+      display: "flex",
+      flexDirection: "column",
+      height: "100%",
+    },
+    productImage: {
+      width: "100%",
+      height: "300px", 
+      objectFit: "cover",
+    },
+    cardBody: {
+      flexGrow: 1,
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-between",
+    },
+    btnCustom: {
+      backgroundColor: "#6c63ff", 
+      color: "white",
+      transition: "all 0.3s ease-in-out",
+    },
+    btnCustomHover: {
+      backgroundColor: "#5548c8",
+      transform: "scale(1.05)",
+    },
+    btnHover: {
+      transform: "scale(1.1)",
+      transition: "transform 0.2s",
+    },
+    price :{
+      fontSize: '1.3rem',
+      color: '#2c3e50',
+  }
+  };
+  
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [sortOrder, setSortOrder] = useState("newest")
+
+
+const filteredProducts = topProducts
+  .filter(product => {
+    const categoryMatch = selectedCategory
+      ? Array.isArray(product.categories) && product.categories.length > 0 && product.categories.some(cat => cat.id === selectedCategory)
+      : true;
+
+    const searchMatch = product.name && searchTerm
+      ? product.name.toLowerCase().includes(searchTerm.toLowerCase())
+      : true;
+
+    const priceMatch = (minPrice ? product.price >= minPrice : true) && 
+                       (maxPrice ? product.price <= maxPrice : true);
+
+    return categoryMatch && searchMatch && priceMatch;
+  })
+  .sort((a, b) => {
+    if (sortOrder === "newest") {
+      return new Date(b.created_at) - new Date(a.created_at);
+    } else if (sortOrder === "oldest") {
+      return new Date(a.created_at) - new Date(b.created_at);
+    }
+    return 0; 
+  });
+
+  const renderStars = (rating) => {
+    const totalStars = 5;
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    const emptyStars = totalStars - fullStars - (hasHalfStar ? 1 : 0);
+
+    let stars = [];
+    for (let i = 0; i < fullStars; i++) {
+      stars.push(<span key={`full-${i}`} className="text-warning fs-3">★</span>);
+    }
+    if (hasHalfStar) {
+      stars.push(<span key="half" className="text-warning fs-3">☆</span>);
+    }
+    for (let i = 0; i < emptyStars; i++) {
+      stars.push(<span key={`empty-${i}`} className="text-muted fs-3">★</span>);
+    }
+    return stars;
+  };
+
+  return (
+    <AuthenticatedLayout user={auth.user}>
+      <Head title="Home" />
+      <Home />
+
+
+
+      <div className="container my-4">
+        <ToastContainer />
+        <h1 className="text-center mb-4 fw-bold" data-aos="fade-down">Explore Our Products</h1>
+        <div className="btn-group mb-5 w-100" role="group" data-aos="fade-up">
+          <button 
+            type="button" 
+            className={`btn btn-outline-dark ${selectedCategory === null ? 'active' : ''}`} 
+            onClick={() => setSelectedCategory(null)}
+          >
+            All Categories
+          </button>
+          {categories.map(category => (
+            <button 
+              key={category.id} 
+              type="button" 
+              className={`btn btn-outline-dark ${selectedCategory === category.id ? 'active' : ''}`} 
+              onClick={() => setSelectedCategory(category.id)}
+            >
+              {category.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="row g-4" >
+          {filteredProducts.map((product) => (
+            <div key={product.id} className="col-md-3 scale-125" data-aos="zoom-out">
+            <div className="card border-0 rounded-4 shadow-sm" style={styles.productCard}>
+              <div className="position-relative">
+                <span className="badge bg-light ronded shadow fs-6">
+                    {product.in_stock ? (
+                          <span style={{ color: "green" }}>In Stock </span>
+                      ) : (
+                          <span style={{ color: "red" }}>Out of Stock </span>
+                      )}
+                </span>
+                <div className="overflow-hidden">
+                  <img src={`/storage/${product.image}`} style={styles.productImage} alt={product.name} />
                 </div>
+              </div>
+              <div className="card-body p-4" style={styles.cardBody}>
+                <h5 className="card-title mb-3 fw-bold">{product.name}</h5>
+                <div className="d-flex align-items-center justify-content-between">
+                  <span className="fw-bold " style={styles.price}>{product.price} DH</span>
+                  <span className="fw-bold">
+                  {renderStars(product.average_rating)}
+                    </span>
+                </div>
+                <div className="d-flex mt-2 justify-content-between align-items-center">
+                <button   
+                          className="btn px-4 py-2 rounded-pill"
+                          style={styles.btnCustom}
+                          onMouseOver={(e) => e.currentTarget.style = styles.btnCustomHover}
+                          onMouseOut={(e) => e.currentTarget.style = styles.btnCustom}
+                          onClick={() => handleAddToCart(product)}
+                          disabled={!product.in_stock} 
+                        >
+                          Add to Cart
+                  </button>
+                  { wishlist.some((item) => item.id === product.id) ? (
+          <button className="btn btn-secondary" disabled>
+            <Heart size={22} className="me-2" />
+          </button>
+        ) : (
+                  <button 
+                    className="btn btn-outline-danger"
+                    onMouseOver={(e) => e.currentTarget.style = styles.btnHover}
+                    onMouseOut={(e) => e.currentTarget.style = {}}
+                    onClick={() => handleAddToWishlist(product)}
+                  >
+                    <Heart size={22} className="me-2" />
+                  </button>
+                          )}
+                  <Link 
+                    href={route('products.show', product.id)}
+                    className="btn btn-outline-dark"
+                    onMouseOver={(e) => e.currentTarget.style = styles.btnHover}
+                    onMouseOut={(e) => e.currentTarget.style = {}}
+                  >
+                    <Eye size={22} className="me-2" />
+                  </Link>
+                </div>
+              </div>
             </div>
-        </AuthenticatedLayout>
+          </div>
+          
+          ))}
+                    <Link
+                    data-aos="zoom-in"
+            href={route("productsliste")}
+            className="btn btn-light text-dark p-3 mx-auto  d-flex justify-content-center gap-2 w-100"
+          >
+            Explore More Products
+            <ArrowRight size={20} />
+          </Link>
+
+
+
+        </div>
+        <div>
+        <BackToTopButton />
+        <ZedBot />
+        </div>
+
+
+        <Accordion/>
+
+      </div>
+      <div data-aos="zoom-in">
+      <Testimonial/>
+      </div>
+
+      {/* <Features /> */}
+      </AuthenticatedLayout>
     );
 }

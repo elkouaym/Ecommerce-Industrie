@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { Sidebar, Menu, MenuItem, SubMenu } from "react-pro-sidebar";
 import { Link } from "@inertiajs/react";
-import { Menu as MenuIcon, X, LayoutDashboard,LogOut, Boxes , Package, Users, ShoppingCart , Warehouse } from "lucide-react";
+import { Menu as MenuIcon, X, LayoutDashboard,LogOut,MessageSquareMore, FileBarChart2 , Boxes , Package, Users, ShoppingCart , Warehouse, ListChecks  } from "lucide-react";
 import UserDropdown from "@/Components/UserDropdown";
 
 
 
 const AdminLayout = ({ children,auth }) => {
-    const [isCollapsed, setIsCollapsed] = useState(false);
+    const [isCollapsed, setIsCollapsed] = useState(true);
 
     return (
         <div className="flex h-screen bg-gray-100">
             {/* Sidebar */}
             <Sidebar collapsed={isCollapsed} className="h-full shadow-lg">
-                <Menu
+                <Menu className=""
                             // menuItemStyles={{
                             // button: ({ level, active, disabled }) => {
                             //     // only apply styles on first level elements of the tree
@@ -30,33 +30,42 @@ const AdminLayout = ({ children,auth }) => {
                         {isCollapsed ? "" : "Close Menu"}
                     </MenuItem>
 
-                    <MenuItem
+                    <MenuItem className="my-3"
                     icon={<LayoutDashboard size={20}  />}
                     component={<Link href={route("admin.dashboard")} />}> Dashboard</MenuItem>
-                    <MenuItem
+                    <MenuItem className="my-3"
                     icon={<Package size={20}  />}
                     component={<Link href={route("admin.products.index")} />}> Products</MenuItem>
                     {/* <MenuItem component={<Link href={route("admin.categories.index")} />}> Categories</MenuItem> */}
 
-                    <SubMenu label="More" icon={<ShoppingCart size={20} />}>
-                        {/* <MenuItem component={<Link href={#} />}> Orders</MenuItem> */}
-                        <MenuItem icon={<Users size={18} />}  component={<Link/>}> Users</MenuItem>
+                    <SubMenu className="my-3" label="Orders" icon={<ShoppingCart size={20} />}>
+                        <MenuItem component={<Link href={route('admin.orders.index')} />}> Orders</MenuItem>
+                        <MenuItem component={<Link href={route('admin.customers.index')} />}> Customers</MenuItem>
+                        {/* <MenuItem icon={<Users size={18} />}  component={<Link/>}> Users</MenuItem> */}
                     </SubMenu>
 
-                    <MenuItem
-                        icon={<LogOut size={20} />}
+
+                    <MenuItem className="my-3" icon={<Boxes size={24} />} component={<Link href={route("admin.categories.index")} />}>
+                        Categories
+                    </MenuItem>
+                    <MenuItem className="my-3"  icon={<Warehouse size={24} />}  component={<Link href={route('admin.stock.index')} />}>Stock Management</MenuItem>
+                    <MenuItem className="my-3"  icon={<Users size={22} />}  component={<Link href={route('admin.users.index')} />}>users</MenuItem>
+                    <MenuItem className="my-3"   icon={<ListChecks size={24} />}  component={<Link href={route('admin.tasks.index')} />}>Tasks</MenuItem>
+                    <MenuItem className="my-3"   icon={<MessageSquareMore  size={24} />}  component={<Link href={route('admin.reviews.index')} />}>Reviews</MenuItem>
+                    <MenuItem className="my-3" icon={<FileBarChart2 size={24} />} component={<Link href={route('admin.reports.index')}/>} >
+                            Reports & Analytics
+                    </MenuItem>
+
+
+
+                    <MenuItem 
+                        icon={<LogOut size={24} />}
                         className="text-red-500 "
                     >
                         <Link href={route("admin.logout")} method="post" as="button" className="w-full text-left">
                             Logout
                         </Link>
                     </MenuItem>
-
-                    <MenuItem icon={<Boxes size={24} />} component={<Link href={route("admin.categories.index")} />}>
-                        Categories
-                    </MenuItem>
-                    <MenuItem  icon={<Warehouse size={24} />}  component={<Link href={route('admin.stock.index')} />}>Stock Management</MenuItem>
-
 
                 </Menu>
             </Sidebar>

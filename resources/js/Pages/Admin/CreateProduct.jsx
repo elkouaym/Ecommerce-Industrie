@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { toast } from 'react-toastify';
 
 const CreateProduct = ({ categories }) => {
-    // If no categories exist, use test categories
 
     const [form, setForm] = useState({
         name: '',
@@ -12,6 +12,8 @@ const CreateProduct = ({ categories }) => {
         image: null,
         category_ids: []
     });
+
+          const {auth} = usePage().props;
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -40,17 +42,13 @@ const CreateProduct = ({ categories }) => {
         form.category_ids.forEach((id) => formData.append('category_ids[]', id));
 
         router.post(route('admin.products.store'), formData);
-        // router.post(route('admin.products.store'), formData, {
-        //   headers: {
-        //       'X-CSRF-TOKEN': csrfToken, // Make sure this token is passed from the backend
-        //   }
-      // });
+        toast.success("Product Created Successfuly!");
     };
 
     return (
-        <AdminLayout>
-        <div className="max-w-lg mx-auto bg-white shadow-md p-6 rounded-lg">
-            <h2 className="text-2xl font-bold mb-4">Create Product</h2>
+        <AdminLayout auth={auth}>
+        <div className=" mx-auto bg-white shadow-md p-6 rounded-lg">
+            <h2 className=" text-center font-bold mb-4">Create Product</h2>
             <form onSubmit={handleSubmit} className="space-y-4" encType="multipart/form-data">
                 <div>
                     <label className="block font-semibold">Product Name:</label>
@@ -114,9 +112,15 @@ const CreateProduct = ({ categories }) => {
                     </select>
                 </div>
 
-                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
+                <button type="submit" className=" me-3 bg-blue-600 text-white px-4 py-2 rounded">
                     Create Product
                 </button>
+                            <Link
+                                href={route('admin.products.index')}
+                                className="bg-yellow-600 text-white text-decoration-none px-4 py-2 rounded inline-block mb-4"
+                            >
+                                Retour 
+                            </Link>
             </form>
         </div>
         </AdminLayout>

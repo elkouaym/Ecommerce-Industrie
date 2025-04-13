@@ -1,20 +1,41 @@
 import { usePage, Link, router } from "@inertiajs/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Plus, Trash2, Edit } from "lucide-react";
+import { toast, ToastContainer } from 'react-toastify';
 
 const Index = () => {
-    const { categories, flash } = usePage().props;
+    const { categories, flash, auth } = usePage().props;
     const [name, setName] = useState("");
+    console.log(flash.success);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        router.post(route("admin.categories.store"), { name });
+        
+        router.post(route("admin.categories.store"), { name }, {
+            onSuccess: () => {
+                // toast.success("Category created successfully!");  // ✅ Success notification
+                setName('');
+            },
+            onError: () => {
+                toast.error("Failed to create category.");  // ❌ Error notification
+            }
+        });
     };
 
+    useEffect(() => {
+        if (flash?.success) {
+            toast.success(flash.success);
+        }
+        if (flash?.error) {
+            toast.error(flash.error);
+        }
+    }, [flash]);
+
     return (
-        <AdminLayout>
+        <AdminLayout auth={auth}>
             <div className="p-6 bg-white shadow-md rounded-lg">
+            <ToastContainer />
                 <h2 className="text-2xl font-bold mb-4">Categories</h2>
 
                 {/* {flash.success && (
@@ -40,6 +61,7 @@ const Index = () => {
                         <tr className="bg-gray-200">
                             <th className="border p-2">#</th>
                             <th className="border p-2">Name</th>
+                            <th className="border p-2">Created at</th>
                             <th className="border p-2">Actions</th>
                         </tr>
                     </thead>
@@ -48,6 +70,8 @@ const Index = () => {
                             <tr key={category.id} className="border">
                                 <td className="border p-2">{index + 1}</td>
                                 <td className="border p-2">{category.name}</td>
+                                {/* <td className="border p-2"> {(category.created_at)}</td> */}
+                                <td className="border p-2">{new Date(category.created_at).toLocaleDateString("fr-FR")}</td>
                                 <td className="border p-2 flex gap-2">
                                     <Link
                                         href={route("admin.categories.edit", category.id)}

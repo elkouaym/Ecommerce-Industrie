@@ -1,10 +1,11 @@
 import AdminLayout from '@/Layouts/AdminLayout';
-import { useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 
 const Edit = ({ category }) => {
     const { data, setData, put, processing, errors } = useForm({
         name: category.name,
     });
+      const {auth} = usePage().props;
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -12,7 +13,7 @@ const Edit = ({ category }) => {
     };
 
     return (
-       <AdminLayout>
+       <AdminLayout auth={auth}>
         <div className="p-6">
             <h1 className="text-2xl font-bold mb-4">Edit Category</h1>
 

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { toast } from 'react-toastify';
 
 const EditProduct = ({ product, categories, selectedCategories }) => {
     const [form, setForm] = useState({
@@ -37,19 +38,6 @@ const EditProduct = ({ product, categories, selectedCategories }) => {
         }));
     };
 
-    // const handleSubmit = (e) => {
-    //     e.preventDefault();
-    //     console.log("Form Data:", form);
-    //     const formData = new FormData();
-    //     formData.append('name', form.name);
-    //     formData.append('description', form.description);
-    //     formData.append('price', form.price);
-    //     if (form.image) formData.append('image', form.image);
-    //     form.category_ids.forEach((id) => formData.append('category_ids[]', id));
-
-    //     // Use PUT instead of PATCH for updating the product
-    //     router.put(route('admin.products.update', product.id), formData); 
-    // };
 
     const [errors, setErrors] = useState({});
 
@@ -69,11 +57,14 @@ const handleSubmit = async (e) => {
             setErrors(errors);
         },
     });
+            toast.success("Product Updated Successfuly!");
 };
+      const {auth} = usePage().props;
+
 
     return (
-        <AdminLayout>
-        <div className="max-w-lg mx-auto bg-white shadow-md p-6 rounded-lg">
+        <AdminLayout auth={auth}>
+        <div className=" mx-auto bg-white shadow-md p-6 rounded-lg">
             <h2 className="text-2xl font-bold mb-4">Edit Product</h2>
             <form onSubmit={handleSubmit} className="space-y-4" encType="multipart/form-data">
                 <div>
@@ -152,16 +143,16 @@ const handleSubmit = async (e) => {
                     {errors.category_ids && <p className="text-red-500">{errors.category_ids}</p>}
                 </div>
 
-                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">
+                <button type="submit" className="bg-blue-600 me-3 text-white px-4 py-2 rounded">
                     Update Product
                 </button>
 
-                <Link
-                    href={route('admin.products.index')}
-                    className="bg-yellow-500 text-white px-3 py-1 rounded"
-                >
-                    Back
-                </Link>
+                            <Link
+                                href={route('admin.products.index')}
+                                className="bg-yellow-600 text-white text-decoration-none px-4 py-2 rounded inline-block mb-4"
+                            >
+                                Retour 
+                            </Link>
             </form>
         </div>
         </AdminLayout>
