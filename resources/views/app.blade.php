@@ -3,8 +3,11 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        {{-- <link rel="icon" href="/favicon.ico" type="image/png" href="/resources/js/Assest/img/b21312041b659c3a76a410ee89287d2a.jpg"> --}}
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <link rel="icon" href="{{ asset('shoppingCart.png') }}" type="image/x-icon">
+
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">

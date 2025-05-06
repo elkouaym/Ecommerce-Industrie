@@ -94,7 +94,7 @@ export default function Login({ status, canResetPassword }) {
                     <div className="mt-4">
                         <Link
                             href={route("register")}
-                            className="flex justify-end underline text-danger font-bold transition duration-150 ease-in-out hover:text-primary-600 focus:text-primary-600 active:text-primary-700 dark:text-primary-400 dark:hover:text-primary-500 dark:focus:text-primary-500 dark:active:text-primary-600"
+                            className="flex justify-end underline text-primary font-bold transition duration-150 ease-in-out hover:text-primary-600 focus:text-primary-600 active:text-primary-700 dark:text-primary-400 dark:hover:text-primary-500 dark:focus:text-primary-500 dark:active:text-primary-600"
                         >
                             Not registered?
                         </Link>
