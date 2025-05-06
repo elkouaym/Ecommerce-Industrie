@@ -1,3 +1,4 @@
+
 ## Laravel React Inertia Starter
 
 - Laravel Breeze.
@@ -9,7 +10,7 @@
 
 ## Installation
 
-```
+
 $ git clone https://github.com/josephgodwinkimani/laravel-inertia-react-starter
 $ cd laravel-inertia-react-starter
 
@@ -22,7 +23,7 @@ $ cp .env.example .env
 $ php artisan key:generate
 $ php artisan migrate
 $ php artisan serve
-```
+
 
 ## Security Vulnerabilities
 
@@ -31,3 +32,5 @@ If you discover a security vulnerability within this repository open an issue. A
 ## License
 
 The Laravel framework, Laravel Breeze, TW Elements and this repository is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+# Ecommerce-Industrie-
