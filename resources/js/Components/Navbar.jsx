@@ -12,14 +12,14 @@ const Navbar = ({ user }) => {
     const { categories } = usePage().props;
     const [isScrolled, setIsScrolled] = useState(false);
 
-    useEffect(() => {
-      const handleScroll = () => {
-        setIsScrolled(window.scrollY > 50);
-      };
+    // useEffect(() => {
+    //   const handleScroll = () => {
+    //     setIsScrolled(window.scrollY > 50);
+    //   };
 
-      window.addEventListener("scroll", handleScroll);
-      return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    //   window.addEventListener("scroll", handleScroll);
+    //   return () => window.removeEventListener("scroll", handleScroll);
+    // }, []);
 
     
 
@@ -27,8 +27,8 @@ const Navbar = ({ user }) => {
     
 <header>
   {/* Top Bar */}
-  {/* <div className="bg-black text-white h-[50px] text-sm  py-2"> */}
-  <div className={` h-[50px] text-sm text-white  py-2 transition-all duration-300 ${isScrolled ? "bg-black shadow-md" : "bg-black opacity-60"}`}>
+  <div className="bg-black text-white h-[50px] text-sm  py-2">
+  {/* <div className={` h-[50px] text-sm text-white  py-2 transition-all duration-300 ${isScrolled ? "bg-black shadow-md" : "bg-black opacity-60"}`}> */}
     <div className="mx-auto flex flex-wrap justify-between items-center mt-1 px-4">
       <p className="flex items-center gap-2">
         📞 +212 600000000 | ✉ contactF5C@ecommerce.com
@@ -49,8 +49,8 @@ const Navbar = ({ user }) => {
   </div>
 
   {/* Navbar */}
-  {/* <nav className="bg-white opacity-75"> */}
-  <nav className={` transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white opacity-50"}`}>
+  <nav className="bg-white">
+  {/* <nav className={` transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white opacity-50"}`}> */}
     <div className="mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between items-center h-16">
         {/* Logo */}

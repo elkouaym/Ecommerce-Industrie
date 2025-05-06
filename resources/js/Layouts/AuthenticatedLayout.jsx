@@ -45,10 +45,10 @@ export default function Authenticated({ user, header, children, products  }) {
 </div> */}
         {/* <BlinkBlur color="#0f0f0f" size="medium" text="" textColor="" /> */}
         {/* <LifeLine color="blue" size="medium" text="" textColor="" /> */}
-        {/* <Atom color="#0f0f0f" size="medium" text="Loading ..." textColor="#000000" /> */}
+        <Atom color="#0f0f0f" size="medium" text="Loading ..." textColor="#000000" />
         {/* <Commet color="#000000" size="medium" text="Loading ..." textColor="" /> */}
         {/* <TrophySpin color="#000000" size="medium" text="Loading ..." textColor="" /> */}
-        <Slab color="blue" size="medium" text="" textColor="" />
+        {/* <Slab color="blue" size="medium" text="" textColor="" /> */}
         </div>
       ) : (
 

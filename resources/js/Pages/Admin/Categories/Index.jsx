@@ -1,97 +1,124 @@
+import { Table, Button, Input, Space, Popconfirm } from "antd";
 import { usePage, Link, router } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 import AdminLayout from "@/Layouts/AdminLayout";
 import { Plus, Trash2, Edit } from "lucide-react";
 import { toast, ToastContainer } from 'react-toastify';
+import { SearchOutlined } from "@ant-design/icons";
 
 const Index = () => {
     const { categories, flash, auth } = usePage().props;
     const [name, setName] = useState("");
-    console.log(flash.success);
+    const [searchText, setSearchText] = useState("");
+    const [filteredData, setFilteredData] = useState(categories.data);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        
+
         router.post(route("admin.categories.store"), { name }, {
-            onSuccess: () => {
-                // toast.success("Category created successfully!");  // ✅ Success notification
-                setName('');
-            },
-            onError: () => {
-                toast.error("Failed to create category.");  // ❌ Error notification
-            }
+            onSuccess: () => setName(""),
+            onError: () => toast.error("Failed to create category."),
         });
     };
 
     useEffect(() => {
-        if (flash?.success) {
-            toast.success(flash.success);
-        }
-        if (flash?.error) {
-            toast.error(flash.error);
-        }
+        if (flash?.success) toast.success(flash.success);
+        if (flash?.error) toast.error(flash.error);
     }, [flash]);
+
+    // Search by category name
+    useEffect(() => {
+        const filtered = categories.data.filter(category =>
+            category.name.toLowerCase().includes(searchText.toLowerCase())
+        );
+        setFilteredData(filtered);
+    }, [searchText, categories.data]);
+
+    const columns = [
+        {
+            title: "#ID",
+            key: "index",
+            render: (_, __, index) => index + 1,
+        },
+        {
+            title: "Name",
+            dataIndex: "name",
+            key: "name",
+            sorter: (a, b) => a.name.localeCompare(b.name),
+            filterDropdown: () => (
+                <div style={{ padding: 8 }}>
+                    <Input
+                        placeholder="Search category"
+                        value={searchText}
+                        onChange={(e) => setSearchText(e.target.value)}
+                        style={{ marginBottom: 8, display: "block" }}
+                    />
+                </div>
+            ),
+            filterIcon: () => <SearchOutlined />,
+        },
+        {
+            title: "Created At",
+            dataIndex: "created_at",
+            key: "created_at",
+            sorter: (a, b) => new Date(a.created_at) - new Date(b.created_at),
+            render: (text) => new Date(text).toLocaleDateString("fr-FR"),
+        },
+        {
+            title: "Actions",
+            key: "actions",
+            render: (_, record) => (
+                                <Space>
+                                <Link href={route('admin.categories.edit', record.id)}>
+                                    <Button
+                                        type="primary"
+                                        icon={<Edit size={16} />}
+                                        className="mr-2 bg-blue-600"
+                                        style={{ marginRight: 8 }}
+                                    >
+                                        {/* Edit */}
+                                    </Button>
+                                </Link>
+                                 <Popconfirm
+                                        title="Are you sure to delete this category?"
+                                        onConfirm={() =>
+                                            router.delete(route("admin.categories.destroy", record.id))
+                                        }
+                                        okText="Yes"
+                                        cancelText="No"
+                                    >
+                                        <Button danger icon={<Trash2 size={16} />} />
+                                </Popconfirm>
+                            </Space>
+            ),
+        },
+    ];
 
     return (
         <AdminLayout auth={auth}>
             <div className="p-6 bg-white shadow-md rounded-lg">
-            <ToastContainer />
+                <ToastContainer />
                 <h2 className="text-2xl font-bold mb-4">Categories</h2>
 
-                {/* {flash.success && (
-                    <div className="bg-green-500 text-white p-2 rounded mb-4">{flash.success}</div>
-                )} */}
-
                 <form onSubmit={handleSubmit} className="mb-4 flex gap-2">
-                    <input
-                        type="text"
-                        className="border p-2 rounded flex-grow"
+                    <Input
                         placeholder="Category name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
+                        className="flex-grow"
                     />
-                    <button type="submit" className="bg-blue-500 text-white p-2 rounded flex items-center">
-                        <Plus size={18} className="mr-1" /> Add
-                    </button>
+                    <Button className="bg-blue-500 p-8 text-lg text-white" htmlType="submit" icon={<Plus size={18} />}>
+                        Add
+                    </Button>
                 </form>
 
-                <table className="w-full border-collapse border mt-4">
-                    <thead>
-                        <tr className="bg-gray-200">
-                            <th className="border p-2">#</th>
-                            <th className="border p-2">Name</th>
-                            <th className="border p-2">Created at</th>
-                            <th className="border p-2">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {categories.data.map((category, index) => (
-                            <tr key={category.id} className="border">
-                                <td className="border p-2">{index + 1}</td>
-                                <td className="border p-2">{category.name}</td>
-                                {/* <td className="border p-2"> {(category.created_at)}</td> */}
-                                <td className="border p-2">{new Date(category.created_at).toLocaleDateString("fr-FR")}</td>
-                                <td className="border p-2 flex gap-2">
-                                    <Link
-                                        href={route("admin.categories.edit", category.id)}
-                                        className="bg-yellow-500 text-white p-1 rounded"
-                                    >
-                                    <Edit size={16} />
-                                    </Link>
-                                    <Link
-                                        href={route("admin.categories.destroy", category.id)}
-                                        method="delete"
-                                        as="button"
-                                        className="bg-red-500 text-white p-1 rounded"
-                                    >
-                                        <Trash2 size={16} />
-                                    </Link>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                <Table
+                    dataSource={filteredData}
+                    columns={columns}
+                    rowKey="id"
+                    pagination={{ pageSize: 5 }}
+                />
             </div>
         </AdminLayout>
     );

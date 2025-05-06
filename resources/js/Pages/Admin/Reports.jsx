@@ -1,5 +1,5 @@
 import React from 'react';
-import { usePage } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import PDFReport from './PDFReport';  // Import the PDFReport component
 import Chart from '@/Components/Chart'; // Assuming you have a Chart component
@@ -36,6 +36,7 @@ export default function Reports() {
 
     return (
         <AdminLayout auth={auth}>
+             <Head title="Reports" />
             <div className="p-8 space-y-8">
                 {/* Header Section with Export PDF Link */}
                 <div className="flex justify-between items-center mb-6">

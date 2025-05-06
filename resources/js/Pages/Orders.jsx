@@ -1,51 +1,3 @@
-// import React from "react";
-// import { Head, Link } from "@inertiajs/react";
-
-// const OrdersIndex = ({ orders }) => {
-//     return (
-//         <div className="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-lg">
-//             <Head title="Your Orders" />
-//             <h1 className="text-2xl font-bold mb-4">Your Orders</h1>
-
-//             {orders.map((order) => (
-//                   <div key={order.id} className="border p-4 rounded-lg shadow-md">
-//                       <h2 className="text-lg font-semibold">Order #{order.id}</h2>
-//                       <p className="text-sm font-semibold">Placed on : {order.created_at}</p>
-//                       <p className={`font-bold px-2 py-1 rounded-md text-white inline-block
-//                             ${order.status === 'pending' ? 'bg-yellow-500' :
-//                               order.status === 'shipped' ? 'bg-blue-500' :
-//                               order.status === 'delivered' ? 'bg-green-500' :
-//                               order.status === 'cancelled' ? 'bg-red-500' :
-//                               'bg-gray-500'}
-//                           `}>
-//                           {order.status}
-//                       </p>
-//                       <p>Total: ${order.total_price}</p>
-
-//                       <ul className="mt-2">
-//                           {order.order_items?.map((item, index) => (
-//                               <li key={index} className="flex justify-between p-2 border-b">
-//                                   <span>{item.product?.name || "Unknown Product"}</span>
-//                                   <span>{item.quantity} x ${item.price}</span>
-//                               </li>
-//                           ))}
-//                       </ul>
-//                   </div>
-//               ))}
-
-
-//             <Link
-//                 href={route("dashboard")} // Change this to the actual route for products
-//                 className="mt-4 py-2 px-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-//             >
-//                 Continue Shopping
-//             </Link>
-//         </div>
-//     );
-// };
-
-// export default OrdersIndex;
-
 import React from "react";
 import { Head, Link } from "@inertiajs/react";
 import Authenticated from "@/Layouts/AuthenticatedLayout";
@@ -56,9 +8,9 @@ const OrdersIndex = ({ orders, auth }) => {
         <div className="container-fluid px-5 mt-36">
             <Head title="Your Orders" />
             <nav aria-label="breadcrumb">
-                      <ol class="breadcrumb">
-                      <li class="breadcrumb-item"><a href="/">Home</a></li>
-                      <li class="breadcrumb-item active" aria-current="page">Orders</li>
+                      <ol className="breadcrumb">
+                      <li className="breadcrumb-item"><a href="/">Home</a></li>
+                      <li className="breadcrumb-item active" aria-current="page">Orders</li>
                       </ol>
                   </nav>
             <h1 className="text-center text-primary mb-5 display-4 fw-bold">Your Orders</h1>

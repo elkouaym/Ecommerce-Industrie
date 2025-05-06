@@ -180,16 +180,14 @@ const filteredProducts = topProducts
 
         <div className="row g-4" >
           {filteredProducts.map((product) => (
-            <div key={product.id} className="col-md-3 scale-125" data-aos="zoom-out">
-            <div className="card border-0 rounded-4 shadow-sm" style={styles.productCard}>
+            <div key={product.id} className="col-md-3" data-aos="zoom-out">
+            <div className="card border-0 rounded-4 shadow-sm hover:scale-105 transition-all duration-200" style={styles.productCard}>
               <div className="position-relative">
-                <span className="badge bg-light ronded shadow fs-6">
-                    {product.in_stock ? (
-                          <span style={{ color: "green" }}>In Stock </span>
-                      ) : (
-                          <span style={{ color: "red" }}>Out of Stock </span>
-                      )}
-                </span>
+              <div className="absolute top-4 left-4 z-10">
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${product.in_stock ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                      {product.in_stock ? 'In Stock' : 'Out of Stock'}
+                    </span>
+                  </div>
                 <div className="overflow-hidden">
                   <img src={`/storage/${product.image}`} style={styles.productImage} alt={product.name} />
                 </div>
@@ -202,40 +200,42 @@ const filteredProducts = topProducts
                   {renderStars(product.average_rating)}
                     </span>
                 </div>
-                <div className="d-flex mt-2 justify-content-between align-items-center">
-                <button   
-                          className="btn px-4 py-2 rounded-pill"
-                          style={styles.btnCustom}
-                          onMouseOver={(e) => e.currentTarget.style = styles.btnCustomHover}
-                          onMouseOut={(e) => e.currentTarget.style = styles.btnCustom}
-                          onClick={() => handleAddToCart(product)}
-                          disabled={!product.in_stock} 
-                        >
-                          Add to Cart
-                  </button>
-                  { wishlist.some((item) => item.id === product.id) ? (
-          <button className="btn btn-secondary" disabled>
-            <Heart size={22} className="me-2" />
-          </button>
-        ) : (
-                  <button 
-                    className="btn btn-outline-danger"
-                    onMouseOver={(e) => e.currentTarget.style = styles.btnHover}
-                    onMouseOut={(e) => e.currentTarget.style = {}}
-                    onClick={() => handleAddToWishlist(product)}
-                  >
-                    <Heart size={22} className="me-2" />
-                  </button>
-                          )}
-                  <Link 
+              <div className="flex justify-between items-center mt-4">
+                <button 
+                  onClick={() => handleAddToCart(product)}
+                  disabled={!product.in_stock}
+                  className={`px-4 py-2 rounded-full flex items-center justify-center transition-all duration-200 ${
+                    product.in_stock 
+                      ? 'bg-indigo-600 hover:bg-indigo-700 text-white' 
+                      : 'bg-gray-300 cursor-not-allowed text-gray-500'
+                  }`}
+                >
+                  <ShoppingCart size={18} className="mr-2" />
+                  <span>Add to Cart</span>
+                </button>
+                
+                <div className="flex gap-2">
+                  {wishlist.some((item) => item.id === product.id) ? (
+                    <button className="p-2 rounded-full bg-gray-200 text-gray-500 cursor-not-allowed" disabled>
+                      <Heart size={18} className="fill-red-500 text-red-500" />
+                    </button>
+                  ) : (
+                    <button 
+                      onClick={() => handleAddToWishlist(product)}
+                      className="p-2 rounded-full bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 text-red-500 transition-colors duration-200"
+                    >
+                      <Heart size={22} />
+                    </button>
+                  )}
+                  
+                  <Link
                     href={route('products.show', product.id)}
-                    className="btn btn-outline-dark"
-                    onMouseOver={(e) => e.currentTarget.style = styles.btnHover}
-                    onMouseOut={(e) => e.currentTarget.style = {}}
+                    className="p-2 rounded-full bg-white hover:bg-gray-50 border border-gray-200 hover:border-gray-300 text-gray-700 transition-colors duration-200"
                   >
-                    <Eye size={22} className="me-2" />
+                    <Eye size={22} />
                   </Link>
                 </div>
+              </div>
               </div>
             </div>
           </div>

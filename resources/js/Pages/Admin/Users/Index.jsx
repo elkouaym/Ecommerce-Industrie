@@ -1,63 +1,92 @@
-import { usePage, Link, router } from "@inertiajs/react";
-import { useState } from "react";
+import React from "react";
+import { usePage, Link, router, Head } from "@inertiajs/react";
+import { Table, Button, Tag, Space, message, Popconfirm } from "antd";
 import AdminLayout from "@/Layouts/AdminLayout";
-import { Plus, Trash2, Edit } from "lucide-react";
+import { Edit, Trash2 } from "lucide-react";
+import { toast, ToastContainer } from "react-toastify";
 
 const Index = () => {
-    const { admins, flash, auth } = usePage().props;
+    const { admins, auth } = usePage().props;
+    
+    const handleDelete = (id) => {
+        router.delete(route("admin.users.destroy", id), {
+            onSuccess: () => toast.success("Admin User deleted successfully"),
+            onError: () => toast.error("Something went wrong"),
+        });
+    };
+
+    const columns = [
+        {
+            title: "Name",
+            dataIndex: "name",
+            key: "name",
+        },
+        {
+            title: "Roles",
+            dataIndex: "roles",
+            key: "roles",
+            render: (roles) => (
+                <>
+                    {roles.map((role) => (
+                        <Tag color="blue" key={role.id}>
+                            {role.name}
+                        </Tag>
+                    ))}
+                </>
+            ),
+        },
+        {
+            title: "Joined At",
+            dataIndex: "created_at",
+            key: "joined_at",
+            render: (created_at) => new Date(created_at).toLocaleDateString(), // format date nicely
+        },
+        {
+            title: "Actions",
+            key: "actions",
+            render: (_, record) => (
+                <Space>
+                <Link href={route('admin.users.edit', record.id)}>
+                    <Button
+                        type="primary"
+                        icon={<Edit size={16} />}
+                        className="mr-2 bg-blue-600"
+                        style={{ marginRight: 8 }}
+                    >
+                        {/* Edit */}
+                    </Button>
+                </Link>
+                <Popconfirm
+                    title="Are you sure you want to delete this user?"
+                    onConfirm={() => handleDelete(record.id)}
+                    okText="Yes"
+                    cancelText="No"
+                >
+                    <Button
+                        danger
+                        icon={<Trash2 size={16} />}
+                    >
+                        {/* Delete */}
+                    </Button>
+                </Popconfirm>
+            </Space>
+            ),
+        },
+    ];
 
     return (
         <AdminLayout auth={auth}>
-            <div className="p-6 bg-white shadow-md rounded-lg">
-                <h2 className="text-2xl font-bold mb-4">Manage Admin Users</h2>
+            <Head title="Manage Admin Users"/>
+             <ToastContainer />
+            <div className="p-6">
+                <h2 className="text-4xl text-center font-bold mb-10">Manage Admin Users</h2>
 
-                {/* Success Message */}
-                {/* {flash.success && (
-                    <div className="bg-green-500 text-white p-2 rounded mb-4">{flash.success}</div>
-                )} */}
-
-                <table className="w-full border-collapse border mt-4">
-                    <thead>
-                        <tr className="bg-gray-200">
-                            <th className="border p-2">#</th>
-                            <th className="border p-2">Name</th>
-                            <th className="border p-2">Roles</th>
-                            <th className="border p-2">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {admins.map((admin, index) => (
-                            <tr key={admin.id} className="border">
-                                <td className="border p-2">{index + 1}</td>
-                                <td className="border p-2">{admin.name}</td>
-                                <td className="border p-2">
-                                    {/* Show roles as text */}
-                                    {admin.roles.map(role => (
-                                        <span key={role.id} className="inline-block px-2 py-1 bg-blue-200 rounded text-sm mr-2">
-                                            {role.name}
-                                        </span>
-                                    ))}
-                                </td>
-                                <td className="border p-2 flex gap-2">
-                                    <Link
-                                        href={route("admin.users.edit", admin.id)}
-                                        className="bg-yellow-500 text-white p-1 rounded"
-                                    >
-                                        <Edit size={16} />
-                                    </Link>
-                                    <Link
-                                        href={route("admin.users.destroy", admin.id)}
-                                        method="delete"
-                                        as="button"
-                                        className="bg-red-500 text-white p-1 rounded"
-                                    >
-                                        <Trash2 size={16} />
-                                    </Link>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
+                <Table
+                    rowKey="id"
+                    columns={columns}
+                    dataSource={admins}
+                    pagination={{ pageSize: 10 }}
+                />
             </div>
         </AdminLayout>
     );

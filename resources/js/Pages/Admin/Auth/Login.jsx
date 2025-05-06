@@ -72,7 +72,7 @@ export default function Login({ status, canResetPassword }) {
                     <InputError message={errors.password} className="mt-2" />
                 </div>
 
-                <div class="flex justify-between">
+                <div className="flex justify-between">
                     <div className="block mt-4">
                         <div className="mb-[0.125rem] block min-h-[1.5rem] pl-[1.5rem]">
                             <input

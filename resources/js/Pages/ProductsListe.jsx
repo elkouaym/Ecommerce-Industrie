@@ -3,8 +3,8 @@ import { addToCart } from '@/features/cart/cartSlice';
 import { incrementWishCount } from '@/features/wishlist/wishCounterSlice';
 import { addToWishlist } from '@/features/wishlist/wishSlice';
 import Authenticated from '@/Layouts/AuthenticatedLayout'
-import { Link } from '@inertiajs/react';
-import { Eye, Heart } from 'lucide-react';
+import { Head, Link } from '@inertiajs/react';
+import { Eye, Heart, ShoppingCart } from 'lucide-react';
 import React from 'react'
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -136,23 +136,21 @@ export default function ProductsListe({user,auth,products,categories}) {
 
 
 <Authenticated user={auth.user}>
+  <Head title='Products'/>
   <div className="container my-4 mt-5">
     <h1 className="text-center text-primary mb-4 mt-36 fw-bold ">Explore Our Products</h1>
     
     <div className="row">
-      {/* Filtration System in Aside */}
       <aside className="col-md-3 z-0">
+        <div className="sticky-top  pt-3"  style={{ top: '170px', }}>
       <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="/">Home</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Products</li>
+        <ol className="breadcrumb">
+          <li className="breadcrumb-item"><a href="/">Home</a></li>
+          <li className="breadcrumb-item active" aria-current="page">Products</li>
         </ol>
       </nav>
-        <div className="fixed border-end pe-3 w-[312px]  pt-3">
-        {/* <div className="sticky-top  pt-3"> */}
           <h4 className="mb-3 fw-bold fs-2">Filters</h4>
 
-          {/* Search by name */}
           <div className="mb-3">
             <label className="form-label">Search</label>
             <input 
@@ -164,7 +162,6 @@ export default function ProductsListe({user,auth,products,categories}) {
             />
           </div>
           
-          {/* Price range filters */}
           <div className="mb-3">
             <label className="form-label">Price Range</label>
             <div className="row g-2">
@@ -189,7 +186,6 @@ export default function ProductsListe({user,auth,products,categories}) {
             </div>
           </div>
           
-          {/* Category Filter */}
           <div className="mb-3">
             <label className="form-label">Categories</label>
             <div className="d-grid gap-2">
@@ -228,11 +224,10 @@ export default function ProductsListe({user,auth,products,categories}) {
 
 
         </div>
+
       </aside>
       
-      {/* Products Display */}
       <div className="col-md-9">
-                  {/* Sort order */}
                   <div className="mb-3 w-25 ">
                         <label htmlFor="sortSelect" className="form-label">Sort by:</label>
                         <select
@@ -246,19 +241,19 @@ export default function ProductsListe({user,auth,products,categories}) {
                           <option value="oldest">Oldest</option>
                         </select>
                   </div>
+
         <div className="row g-4">
           <ToastContainer />
           {filteredProducts.map((product) => (
             <div key={product.id} className="col-lg-4 col-md-6">
-              <div className="card border-0 rounded-4 shadow-sm" style={styles.productCard}>
+              <div className="card border-0 rounded-4 shadow-sm hover:scale-105 transition-all duration-200" style={styles.productCard}>
                 <div className="position-relative">
-                  <span className="badge bg-light ronded shadow fs-6">
-                    {product.in_stock ? (
-                      <span style={{ color: "green" }}>In Stock </span>
-                    ) : (
-                      <span style={{ color: "red" }}>Out of Stock </span>
-                    )}
-                  </span>
+
+                   <div className="absolute top-4 left-4 z-10">
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${product.in_stock ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                      {product.in_stock ? 'In Stock' : 'Out of Stock'}
+                    </span>
+                  </div>
                   <div className="overflow-hidden">
                     <img src={`/storage/${product.image}`} style={styles.productImage} alt={product.name} />
                   </div>
@@ -271,45 +266,48 @@ export default function ProductsListe({user,auth,products,categories}) {
                       {renderStars(product.average_rating)}
                     </span>
                   </div>
-                  <div className="d-flex mt-2 justify-content-between align-items-center">
-                    <button   
-                      className="btn px-4 py-2 rounded-pill"
-                      style={styles.btnCustom}
-                      onMouseOver={(e) => e.currentTarget.style = styles.btnCustomHover}
-                      onMouseOut={(e) => e.currentTarget.style = styles.btnCustom}
-                      onClick={() => handleAddToCart(product)}
-                      disabled={!product.in_stock} 
-                    >
-                      Add to Cart
-                    </button>
-                    { wishlist.some((item) => item.id === product.id) ? (
-                      <button className="btn btn-secondary" disabled>
-                        <Heart size={22} className="me-2" />
-                      </button>
-                    ) : (
+                                      <div className="flex justify-between items-center mt-4">
                       <button 
-                        className="btn btn-outline-danger"
-                        onMouseOver={(e) => e.currentTarget.style = styles.btnHover}
-                        onMouseOut={(e) => e.currentTarget.style = {}}
-                        onClick={() => handleAddToWishlist(product)}
+                        onClick={() => handleAddToCart(product)}
+                        disabled={!product.in_stock}
+                        className={`px-4 py-2 rounded-full flex items-center justify-center transition-all duration-200 ${
+                          product.in_stock 
+                            ? 'bg-indigo-600 hover:bg-indigo-700 text-white' 
+                            : 'bg-gray-300 cursor-not-allowed text-gray-500'
+                        }`}
                       >
-                        <Heart size={22} className="me-2" />
+                        <ShoppingCart size={18} className="mr-2" />
+                        <span>Add to Cart</span>
                       </button>
-                    )}
-                    <Link
-                      href={route('products.show', product.id)}
-                      className="btn btn-outline-dark"
-                      onMouseOver={(e) => e.currentTarget.style = styles.btnHover}
-                      onMouseOut={(e) => e.currentTarget.style = {}}
-                    >
-                      <Eye size={22} className="me-2" />
-                    </Link>
-                  </div>
+                      
+                      <div className="flex gap-2">
+                        {wishlist.some((item) => item.id === product.id) ? (
+                          <button className="p-2 rounded-full bg-gray-200 text-gray-500 cursor-not-allowed" disabled>
+                            <Heart size={18} className="fill-red-500 text-red-500" />
+                          </button>
+                        ) : (
+                          <button 
+                            onClick={() => handleAddToWishlist(product)}
+                            className="p-2 rounded-full bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 text-red-500 transition-colors duration-200"
+                          >
+                            <Heart size={18} />
+                          </button>
+                        )}
+                        
+                        <Link
+                          href={route('products.show', product.id)}
+                          className="p-2 rounded-full bg-white hover:bg-gray-50 border border-gray-200 hover:border-gray-300 text-gray-700 transition-colors duration-200"
+                        >
+                          <Eye size={18} />
+                        </Link>
+                      </div>
+                    </div>
                 </div>
               </div>
             </div>
           ))}
         </div>
+        
       </div>
     </div>
   </div>

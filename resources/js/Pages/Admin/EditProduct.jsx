@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { toast } from 'react-toastify';
 
@@ -64,6 +64,7 @@ const handleSubmit = async (e) => {
 
     return (
         <AdminLayout auth={auth}>
+             <Head title="Edit Product" />
         <div className=" mx-auto bg-white shadow-md p-6 rounded-lg">
             <h2 className="text-2xl font-bold mb-4">Edit Product</h2>
             <form onSubmit={handleSubmit} className="space-y-4" encType="multipart/form-data">

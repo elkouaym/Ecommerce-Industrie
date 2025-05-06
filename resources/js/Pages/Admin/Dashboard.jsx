@@ -13,7 +13,7 @@ export default function Dashboard(props) {
     return (
         <>
         <AdminLayout auth={auth}>
-
+        <Head title="Dashboard" />
         <h2 className="text-2xl m-3 font-bold text-gray-800 animate-fade-in">
             Welcome, <span className="text-blue-600">{auth.user.name}</span> 👋
         </h2>

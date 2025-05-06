@@ -13,7 +13,7 @@ const AdminLayout = ({ children,auth }) => {
         <div className="flex h-screen bg-gray-100">
             {/* Sidebar */}
             <Sidebar collapsed={isCollapsed} className="h-full shadow-lg">
-                <Menu className=""
+                <Menu 
                             // menuItemStyles={{
                             // button: ({ level, active, disabled }) => {
                             //     // only apply styles on first level elements of the tree

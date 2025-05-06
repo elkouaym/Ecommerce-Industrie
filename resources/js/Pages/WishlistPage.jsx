@@ -27,6 +27,12 @@ const WishlistPage = ({ auth }) => {
       <ToastContainer />
       <div className="container my-5 vh-100">
         <h1 className="text-center fw-bold mb-4 mt-32">Your Wishlist</h1>
+      <nav aria-label="breadcrumb">
+                <ol className="breadcrumb">
+                <li className="breadcrumb-item"><a href="/">Home</a></li>
+                <li className="breadcrumb-item active" aria-current="page">WishListe</li>
+                </ol>
+            </nav>
 
         {wishlist.length > 0 ? (
           <div className="table-responsive">

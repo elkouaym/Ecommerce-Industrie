@@ -1,7 +1,7 @@
 import React from 'react';
 import { Inertia } from '@inertiajs/inertia';
 import { Button, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Typography, Select, MenuItem, FormControl, InputLabel } from '@mui/material';
-import { useForm } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { toast,ToastContainer } from 'react-toastify';  // Assuming you're using react-toastify for notifications
 
@@ -24,16 +24,16 @@ const Orders = ({ orders, auth }) => {
         });
     };
 
-    // Submit function for the status change
     const onSubmit = (orderId, data) => {
         updateOrderStatus(orderId, data.status);
     };
 
     return (
         <AdminLayout auth={auth}>
+             <Head title="Orders Management" />
             <div>
             <ToastContainer />
-                <Typography variant="h4" gutterBottom>
+                <Typography variant="h4" gutterBottom className='text-center'>
                     Orders Management
                 </Typography>
 

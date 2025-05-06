@@ -1,91 +1,116 @@
 import React from 'react';
-import { Link, router, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { toast, ToastContainer } from 'react-toastify';
+import { Table, Button, Image, Popconfirm, Tag, Space } from 'antd';
+import { Edit, Trash2 } from 'lucide-react';
 
 const ProductIndex = ({ products = [] }) => {
+    const { auth } = usePage().props;
+
     const deleteProduct = (id) => {
-        if (confirm('Are you sure you want to delete this product?')) {
-            router.delete(route('admin.products.destroy', id));
-            toast.error("Product Deleted Successfuly!");
-        }
+        router.delete(route('admin.products.destroy', id));
+        toast.error("Product Deleted Successfully!");
     };
-          const {auth} = usePage().props;
+
+    console.log(products);
     
+
+    const columns = [
+        {
+            title: 'Name',
+            dataIndex: 'name',
+            key: 'name',
+            sorter: (a, b) => a.name.localeCompare(b.name),
+            sortDirections: ['ascend', 'descend'],
+        },
+        {
+            title: 'Categories',
+            dataIndex: 'categories',
+            key: 'categories',
+            render: (categories) => (
+                <>
+                    {categories.map((category) => (
+                        <Tag color="blue" key={category.id}>{category.name}</Tag>
+                    ))}
+                </>
+            ),
+        },
+        {
+            title: 'Description',
+            dataIndex: 'description',
+            key: 'description',
+        },
+        {
+            title: 'Image',
+            dataIndex: 'image',
+            key: 'image',
+            render: (image, record) => (
+                <Image
+                    width={60}
+                    src={image ? `/storage/${image}` : '/default-image.jpg'}
+                    alt={record.name}
+                    style={{ objectFit: 'cover' }}
+                />
+            ),
+        },
+        {
+            title: 'Price',
+            dataIndex: 'price',
+            key: 'price',
+            render: (price) => `$${price}`,
+            sorter: (a, b) => a.price.localeCompare(b.price),
+            sortDirections: ['ascend', 'descend'],
+        },
+        {
+            title: 'Actions',
+            key: 'actions',
+            render: (_, record) => (
+                <Space>
+                <Link href={route('admin.products.edit', record.id)}>
+                    <Button
+                        type="primary"
+                        icon={<Edit size={16} />}
+                        className="mr-2 bg-blue-600"
+                        style={{ marginRight: 8 }}
+                    >
+                        {/* Edit */}
+                    </Button>
+                </Link>
+                 <Popconfirm
+                        title="Are you sure to delete this category?"
+                        onConfirm={() => deleteProduct(record.id)}
+                        okText="Yes"
+                        cancelText="No"
+                    >
+                        <Button danger icon={<Trash2 size={16} />} />
+                </Popconfirm>
+            </Space>
+            ),
+        },
+    ];
 
     return (
         <AdminLayout auth={auth}>
-                <ToastContainer />
-        <div className="mx-auto p-6  shadow-md rounded-lg">
-            <h1 className="text-center font-bold mb-4">Manage Products</h1>
+             <Head title="Products" />
+            <ToastContainer />
+            <div className="p-6 ">
+                <h1 className="text-center font-bold mb-4">Manage Products</h1>
 
-            <Link
-                href={route('admin.products.create')}
-                className="bg-blue-600 text-white px-4 py-2 rounded inline-block mb-4"
-            >
-                 Create Product
-            </Link>
+                <Link
+                    href={route('admin.products.create')}
+                >
+                    <Button type="primary" className="mb-4  bg-blue-600 p-4 ">Create Product</Button>
+                </Link>
 
-            <div className="overflow-x-auto">
-                <table className="w-full border-collapse border border-gray-300">
-                    <thead>
-                        <tr className="bg-gray-200">
-                            <th className="border border-gray-300 p-2">ID</th>
-                            <th className="border border-gray-300 p-2">Name</th>
-                            <th className="border border-gray-300 p-2">Categories</th>
-                            <th className="border border-gray-300 p-2">Image</th>
-                            <th className="border border-gray-300 p-2">Price</th>
-                            <th className="border border-gray-300 p-2">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {products.length > 0 ? (
-                            products.map((product) => (
-                                <tr key={product.id} className="text-center">
-                                    <td className="border border-gray-300 p-2">{product.id}</td>
-                                    <td className="border border-gray-300 p-2">{product.name}</td>
-                                    <td className="border border-gray-300 p-2">
-                                {product.categories.map((category) => (
-                                    <span key={category.id} className="block">
-                                        {category.name}
-                                    </span>
-                                ))}
-                                    </td>
-                                    <td className="border border-gray-300 p-2">
-                                          <img
-                                              src={product.image ? `/storage/${product.image}` : '/default-image.jpg'}
-                                              alt={product.name}
-                                              className="w-16 h-16 object-cover mx-auto rounded"
-                                          />
-                                    </td>
-                                    <td className="border border-gray-300 p-2">${product.price}</td>
-                                    <td className="border border-gray-300 p-2 space-x-2">
-                                        <Link
-                                            href={route('admin.products.edit', product.id)}
-                                            className="bg-yellow-500 text-white px-3 py-1 rounded"
-                                        >
-                                            Edit
-                                        </Link>
-                                        <button
-                                            onClick={() => deleteProduct(product.id)}
-                                            className="bg-red-600 text-white px-3 py-1 rounded"
-                                        >
-                                            Delete
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan="4" className="p-4 text-center text-gray-500">
-                                    No products available.
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </table>
+                <Table
+                    dataSource={products}
+                    columns={columns}
+                    rowKey="id"
+                    pagination={{ pageSize: 10 }}
+                    bordered
+                />
             </div>
-        </div>
         </AdminLayout>
     );
 };

@@ -27,7 +27,7 @@ const Index = ({ products }) => {
 
   return (
     <AdminLayout auth={auth} >
-      <div className="container">
+      <div className="container-fluid">
       <ToastContainer />
         <h1 className="text-center m-3">Stock Management</h1>
 

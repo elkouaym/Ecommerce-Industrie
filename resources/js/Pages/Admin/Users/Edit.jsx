@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { usePage, router } from "@inertiajs/react";
 import AdminLayout from "@/Layouts/AdminLayout";
+import { toast } from "react-toastify";
 
 const Edit = () => {
     const { admin, roles , auth } = usePage().props;
@@ -27,9 +28,15 @@ const Edit = () => {
             name,
             email,
             roles: selectedRoles,
+        }, {
+            onSuccess: () => {
+                toast.success('User updated successfully!');
+            },
+            onError: (errors) => {
+                toast.error('Failed to update user. Please try again.');
+            },
         });
     };
-
     return (
         <AdminLayout auth={auth}>
             <div className="p-6 bg-white shadow-md rounded-lg">
