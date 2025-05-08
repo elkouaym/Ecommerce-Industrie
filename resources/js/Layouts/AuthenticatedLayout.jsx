@@ -17,13 +17,21 @@ export default function Authenticated({ user, header, children, products  }) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-      // Simulate a delay (e.g., fetching data)
-      const timer = setTimeout(() => {
-        setLoading(false);
-      }, 1000); // 1.5 seconds
-  
-      return () => clearTimeout(timer);
-    }, []);
+        const alreadyLoaded = sessionStorage.getItem("alreadyLoaded");
+      
+        if (alreadyLoaded) {
+          setLoading(false);
+        } else {
+          setLoading(true);
+          const timer = setTimeout(() => {
+            setLoading(false);
+            sessionStorage.setItem("alreadyLoaded", "true");
+          }, 1000);
+      
+          return () => clearTimeout(timer);
+        }
+      }, []);
+      
 
     return (
         <div>

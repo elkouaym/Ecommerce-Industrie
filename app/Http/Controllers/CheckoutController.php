@@ -22,7 +22,7 @@ class CheckoutController extends Controller
     public function process(Request $request)
     {
         // Validate the form data
-        $validated = $request->validate([
+        $request->validate([
             'name' => 'required|string',
             'email' => 'required|email',
             'phone' => 'required|string',
