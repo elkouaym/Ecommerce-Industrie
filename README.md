@@ -11,8 +11,8 @@
 ## Installation
 
 
-$ git clone https://github.com/josephgodwinkimani/laravel-inertia-react-starter
-$ cd laravel-inertia-react-starter
+$ git clone [https://github.com/ZouhairDev49/Ecommerce-Industrie-.git]
+$ cd Ecommerce-Industrie-
 
 
 $ composer install
