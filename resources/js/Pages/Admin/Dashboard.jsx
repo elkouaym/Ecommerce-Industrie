@@ -446,7 +446,11 @@ export default function Dashboard(props) {
         </div>
 
         {/* Recent Orders */}
+<<<<<<< HEAD
         <div className="bg-white p-6 rounded-xl  border border-gray-100">
+=======
+        <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+>>>>>>> 8fc1ab6173e6d3abd4c169a2c4d725b87e3046b2
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-800">Recent Orders</h3>
