@@ -1,6 +1,6 @@
 import AdminLayout from "@/Layouts/AdminLayout";
 import React from "react";
-import { useForm, usePage } from "@inertiajs/react";
+import { Head, useForm, usePage } from "@inertiajs/react";
 import { Button, Input, Table } from "antd";
 import { toast, ToastContainer } from 'react-toastify';
 
@@ -27,6 +27,7 @@ const Index = ({ products }) => {
 
   return (
     <AdminLayout auth={auth} >
+      <Head title="Stock Management" />
       <div className="container-fluid">
       <ToastContainer />
         <h1 className="text-center m-3">Stock Management</h1>

@@ -13,31 +13,28 @@ class AdminUserController extends Controller
     public function index()
     {
         $admins = Admin::with('roles')->get();
-        $roles = Role::all(); // Get all available roles
+        $roles = Role::all(); 
 
-        // Return the data via Inertia
         return Inertia::render('Admin/Users/Index', [
             'admins' => $admins,
             'roles' => $roles,
         ]);
     }
     
-     // Update the roles of an admin user
      public function updateRoles(Request $request, $adminId)
      {
          $request->validate([
-            'name' => 'required|string|max:255', // Validate name
-        'email' => 'required|email|max:255', // Validate email
+            'name' => 'required|string|max:255', 
+        'email' => 'required|email|max:255', 
              'roles' => 'required|array',
-             'roles.*' => 'exists:roles,id', // Ensure the role IDs are valid
+             'roles.*' => 'exists:roles,id',  
          ]);
  
          $admin = Admin::findOrFail($adminId);
-             // Update the admin details (name and email)
             $admin->name = $request->name;
             $admin->email = $request->email;
-            $admin->save(); // Save the admin data
-         $admin->roles()->sync($request->roles); // Sync the selected roles
+            $admin->save(); 
+         $admin->roles()->sync($request->roles); 
  
          return redirect()->route('admin.users.index')->with('success', 'Roles updated successfully.');
      }
@@ -45,7 +42,7 @@ class AdminUserController extends Controller
      public function edit($adminId)
      {
          $admin = Admin::with('roles')->findOrFail($adminId);
-         $roles = Role::all(); // Get all available roles
+         $roles = Role::all(); 
  
          return Inertia::render('Admin/Users/Edit', [
              'admin' => $admin,
@@ -53,12 +50,10 @@ class AdminUserController extends Controller
          ]);
      }
  
-     // Destroy (delete) an admin user
      public function destroy($adminId)
      {
          $admin = Admin::findOrFail($adminId);
-         $admin->delete(); // Delete the admin user
- 
+         $admin->delete(); 
          return redirect()->route('admin.users.index')->with('success', 'Admin user deleted successfully.');
      }
 }

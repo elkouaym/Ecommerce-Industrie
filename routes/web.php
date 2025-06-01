@@ -21,55 +21,10 @@ use App\Http\Controllers\User\OrderUserController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\User\ProductController as UserProductController;
 
-// Route::get('/', function () {
-//     $products = Product::with('categories')->get();
-//     $categories = Category::all();
-//     return Inertia::render('Dashboard', [
-//         'canLogin' => Route::has('login'),
-//         'canRegister' => Route::has('register'),
-//         'laravelVersion' => Application::VERSION,
-//         'phpVersion' => PHP_VERSION,
-//         'products' => $products,
-//         'categories' => $categories,
-//     ]);
-// });
-// Route::get('/', function () {
-//     $products = Product::with('categories')->get();
-//     $categories = Category::all();
-//     return Inertia::render('Dashboard', [
-//         'canLogin' => Route::has('login'),
-//         'phpVersion' => PHP_VERSION,
-//         'products' => $products,
-//         'categories' => $categories,
-//     ]);
-// });
-
-
-
-
-// Route::get('/dashboard', function () {
-//     return Inertia::render('Dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
-// Route::get('/dashboard', function () {
-//     // Fetch products from the database
-//     // $products = Product::all();
-//     $products = Product::with('categories')->get();
-//     $categories = Category::all();
-//     // Pass the products to the Inertia Dashboard page
-//     return Inertia::render('Dashboard', [
-//         'products' => $products,
-//         'categories' => $categories,
-//     ]);
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
 
 
 Route::get('/', [UserProductController::class, 'index'])->name('dashboard');
 
-// Route::get('/products', function(){
-//     return Inertia::render('ProductsListe');
-// } )->name('productsliste');
 Route::get('/products', [UserProductController::class, 'index'])->name('productsliste');
 
 Route::get('/products/{id}', [UserProductController::class, 'show'])->name('products.show');
@@ -93,16 +48,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    // Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
-    // Route::delete('/cart/remove/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
-    // Route::put('/cart/update/{id}', [CartController::class, 'updateCart'])->name('cart.update');
-    // Route::post('/cart/place-order', [CartController::class, 'placeOrder'])->name('cart.placeOrder');
-
-    // Show checkout page (form)
     Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
 
-// Process the checkout
     Route::post('/checkout', [CheckoutController::class, 'process'])->name('checkout.process');
 
 
@@ -111,9 +58,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 
 });
-
-// routes/web.php
-// Route::post('/checkout', [OrderUserController::class, 'checkout'])->middleware('auth');
 
 Route::middleware(['auth'])->get('/orders', [OrderUserController::class, 'index'])->name('orders.index');
 

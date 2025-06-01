@@ -11,19 +11,17 @@ class TaskController extends Controller
 {
     public function index()
     {
-        $tasks = Task::all();  // Get all tasks
+        $tasks = Task::all();  
         return Inertia::render('Admin/Tasks/Index', [
             'tasks' => $tasks,
         ]);
     }
 
-    // Show the form to create a new task
     public function create()
     {
         return Inertia::render('Admin/Tasks/Create');
     }
 
-    // Store a new task
     public function store(Request $request)
     {
         $request->validate([
@@ -44,7 +42,6 @@ class TaskController extends Controller
         return redirect()->route('admin.tasks.index')->with('success', 'Task created successfully.');
     }
 
-    // Show the form to edit a task
     public function edit(Task $task)
     {
         return Inertia::render('Admin/Tasks/Edit', [
@@ -52,7 +49,6 @@ class TaskController extends Controller
         ]);
     }
 
-    // Update an existing task
     public function update(Request $request, Task $task)
     {
         $request->validate([
@@ -72,7 +68,6 @@ class TaskController extends Controller
         return redirect()->route('admin.tasks.index')->with('success', 'Task updated successfully.');
     }
 
-    // Delete a task
     public function destroy(Task $task)
     {
         $task->delete();

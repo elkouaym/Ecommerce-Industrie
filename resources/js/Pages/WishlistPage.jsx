@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { X, Eye } from 'lucide-react';
 import { clearWishlist, removeFromWishlist } from '@/features/wishlist/wishSlice';
 import { decrementWishCount, resetWishCount } from '@/features/wishlist/wishCounterSlice';
@@ -24,6 +24,7 @@ const WishlistPage = ({ auth }) => {
 
   return (
     <Authenticated user={auth.user}>
+      <Head title='Wishlist' />
       <ToastContainer />
       <div className="container my-5 vh-100">
         <h1 className="text-center fw-bold mb-4 mt-32">Your Wishlist</h1>

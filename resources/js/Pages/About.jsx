@@ -1,10 +1,12 @@
 import Authenticated from '@/Layouts/AuthenticatedLayout';
 import React from 'react';
 import img from "../Assest/img/Black Pink Bold Elegant Monogram Personal Brand Logo (1).png";
+import { Head } from '@inertiajs/react';
 
 const About = ({ user, auth }) => {
   return (
     <Authenticated user={auth.user}>
+      <Head title='About Us' />
       <div className="container max-w-6xl mx-auto px-4 py-16 mt-12">
         
         {/* Breadcrumb */}
