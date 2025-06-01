@@ -81,7 +81,7 @@ export default function Show({ customer, orders, auth }) {
                           {order.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">${order.total_price}</td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">{order.total_price} DH</td>
                     </tr>
                   ))}
                 </tbody>

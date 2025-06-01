@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Phone, Mail, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
 import Authenticated from '@/Layouts/AuthenticatedLayout';
+import { Head } from '@inertiajs/react';
 const Contact = ({user,auth}) => {
 
   const styles = {
@@ -90,6 +91,7 @@ const Contact = ({user,auth}) => {
 
   return (
     <Authenticated user={auth.user}>
+      <Head title='Contact Us' />
     <div className="container-fluid mx-auto py-5 mt-20">
       <h1 className='text-center my-4 text-primary'>-- GET IN TOUCH --</h1>
       <div className="row justify-content-center">

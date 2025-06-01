@@ -58,7 +58,7 @@ const ProductIndex = ({ products = [] }) => {
             title: 'Price',
             dataIndex: 'price',
             key: 'price',
-            render: (price) => `$${price}`,
+            render: (price) => `${price} DH`,
             sorter: (a, b) => a.price.localeCompare(b.price),
             sortDirections: ['ascend', 'descend'],
         },

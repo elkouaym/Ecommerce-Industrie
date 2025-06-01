@@ -71,7 +71,7 @@ export default function Dashboard({ auth, topProducts, categories }) {
     productImage: {
       width: "100%",
       height: "300px", 
-      objectFit: "cover",
+      objectFit: "contain",
     },
     cardBody: {
       flexGrow: 1,

@@ -1,160 +1,308 @@
 import React from 'react';
 import { Head, usePage } from '@inertiajs/react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
-import PDFReport from './PDFReport';  // Import the PDFReport component
-import Chart from '@/Components/Chart'; // Assuming you have a Chart component
+import PDFReport from './PDFReport';
+import Chart from '@/Components/Chart';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { 
+  Table, 
+  Card, 
+  Typography, 
+  Row, 
+  Col, 
+  Statistic, 
+  Button, 
+  Space, 
+  Divider, 
+  Tag,
+  Tooltip
+} from 'antd';
+import { 
+  DownloadOutlined, 
+  DollarOutlined, 
+  ShoppingOutlined, 
+  FireOutlined, 
+  CrownOutlined, 
+  ShoppingCartOutlined 
+} from '@ant-design/icons';
+
+const { Title, Text } = Typography;
 
 export default function Reports() {
-    const {
-        auth,
-        totalSales,
-        totalRevenue,
-        monthlyRevenue,
-        bestSellingProducts,
-        topCustomers,
-        recentOrders
-    } = usePage().props;
+  const {
+    auth,
+    totalSales,
+    totalRevenue,
+    monthlyRevenue,
+    bestSellingProducts,
+    topCustomers,
+    recentOrders
+  } = usePage().props;
 
-    const reportData = {
-        totalSales,
-        totalRevenue,
-        monthlyRevenue,
-        bestSellingProducts,
-        topCustomers,
-        recentOrders,
-    };
+  const reportData = {
+    totalSales,
+    totalRevenue,
+    monthlyRevenue,
+    bestSellingProducts,
+    topCustomers,
+    recentOrders,
+  };
 
-    // Prepare the data dynamically for Best-Selling Products (Doughnut chart)
-    const bestProductLabels = bestSellingProducts.map(p => p.name);
-    const bestProductData = bestSellingProducts.map(p => p.total_revenue);
-    const productColors = ["#6366F1", "#EC4899", "#F59E0B", "#10B981", "#3B82F6"];
+  // Prepare the data dynamically for Best-Selling Products (Doughnut chart)
+  const bestProductLabels = bestSellingProducts.map(p => p.name);
+  const bestProductData = bestSellingProducts.map(p => p.total_revenue);
+  const productColors = ["#1890ff", "#f759ab", "#faad14", "#52c41a", "#2f54eb"];
 
-    // Prepare the data dynamically for Top Customers (Table & Doughnut chart)
-    const topCustomerNames = topCustomers.map(c => c.name);
-    const topCustomerData = topCustomers.map(c => c.total_spent);
+  // Prepare the data dynamically for Top Customers (Table & Doughnut chart)
+  const topCustomerNames = topCustomers.map(c => c.name);
+  const topCustomerData = topCustomers.map(c => c.total_spent);
 
-    return (
-        <AdminLayout auth={auth}>
-             <Head title="Reports" />
-            <div className="p-8 space-y-8">
-                {/* Header Section with Export PDF Link */}
-                <div className="flex justify-between items-center mb-6">
-                    <h1 className="text-3xl font-bold">📊 Reports & Analytics</h1>
-                    <PDFDownloadLink
-                        document={<PDFReport reportData={reportData} />}
-                        fileName="reports-dashboard.pdf"
-                    >
-                        {({ loading }) => (
-                            <button
-                                className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600"
-                            >
-                                {loading ? 'Generating PDF...' : 'Download PDF'}
-                            </button>
-                        )}
-                    </PDFDownloadLink>
-                </div>
+  // Prepare columns for antd Tables
+  const topCustomersColumns = [
+    {
+      title: 'Customer',
+      dataIndex: 'name',
+      key: 'name',
+      render: (text, record, index) => (
+        <Space>
+          <Tag color={productColors[index % productColors.length]}>#{index + 1}</Tag>
+          {text}
+        </Space>
+      ),
+    },
+    {
+      title: 'Total Spent',
+      dataIndex: 'total_spent',
+      key: 'total_spent',
+      align: 'right',
+      render: (value) => `${Number(value).toFixed(2)} DH`,
+      sorter: (a, b) => a.total_spent - b.total_spent,
+      defaultSortOrder: 'descend',
+    }
+  ];
 
-                {/* Sales Overview */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                    <div className="bg-white shadow-md p-4 rounded-lg">
-                        <h2 className="text-lg font-semibold">Total Sales</h2>
-                        <p className="text-2xl">{totalSales}</p>
-                    </div>
-                    <div className="bg-white shadow-md p-4 rounded-lg">
-                        <h2 className="text-lg font-semibold">Total Revenue</h2>
-                        <p className="text-2xl">${Number(totalRevenue).toFixed(2)}</p>
-                    </div>
-                    {/* Monthly Revenue */}
-                    <div className="bg-white shadow-md p-4 rounded-lg col-span-2 sm:col-span-1 md:col-span-2">
-                        <h2 className="text-lg font-semibold">Monthly Revenue</h2>
-                        <div className="space-y-4">
-                            {monthlyRevenue.map((data, index) => (
-                                <div key={index} className="flex justify-between">
-                                    <span>{`Month ${data.month}`}</span>
-                                    <span>${Number(data.total).toFixed(2)}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+  const recentOrdersColumns = [
+    {
+      title: 'Order ID',
+      dataIndex: 'id',
+      key: 'id',
+      render: (id) => <Text strong>#{id}</Text>,
+    },
+    {
+      title: 'Customer ID',
+      dataIndex: 'user_id',
+      key: 'user_id',
+    },
+    {
+      title: 'Total',
+      dataIndex: 'total_price',
+      key: 'total_price',
+      align: 'right',
+      render: (value) => `${Number(value).toFixed(2)} DH`,
+    },
+    {
+      title: 'Status',
+      dataIndex: 'status',
+      key: 'status',
+      render: (status) => {
+        let color = 'default';
+        if (status === 'Completed') color = 'success';
+        if (status === 'Processing') color = 'processing';
+        if (status === 'Shipped') color = 'warning';
+        if (status === 'Cancelled') color = 'error';
+        return <Tag color={color}>{status}</Tag>;
+      },
+      filters: [
+        { text: 'Completed', value: 'Completed' },
+        { text: 'Processing', value: 'Processing' },
+        { text: 'Shipped', value: 'Shipped' },
+        { text: 'Cancelled', value: 'Cancelled' },
+      ],
+      onFilter: (value, record) => record.status === value,
+    },
+  ];
 
-                {/* Doughnut Chart for Best-Selling Products */}
-                <div className="bg-white p-6 overflow-hidden w-50 md:w-1/2 lg:w-1/3 mx-auto">
-                    <h2 className="text-xl font-bold mb-4">🔥 Best-Selling Products</h2>
-                    <Chart
-                        type="doughnut"
-                        data={{
-                            labels: bestProductLabels,
-                            datasets: [{
-                                data: bestProductData,
-                                backgroundColor: productColors.slice(0, bestProductLabels.length),
-                            }]
-                        }}
-                    />
-                </div>
+  return (
+    <AdminLayout auth={auth}>
+      <Head title="Reports" />
+      <div className="p-6">
+        {/* Page Header */}
+        <Row justify="space-between" align="middle" className="mb-6">
+          <Title level={2}>
+            <Space>
+              Reports & Analytics
+            </Space>
+          </Title>
+          <PDFDownloadLink
+            document={<PDFReport reportData={reportData} />}
+            fileName="reports-dashboard.pdf"
+          >
+            {({ loading }) => (
+              <Button 
+                // type="primary" 
+                icon={<DownloadOutlined />} 
+                size="large"
+                loading={loading}
+              >
+                {loading ? 'Generating PDF' : 'Download PDF'}
+              </Button>
+            )}
+          </PDFDownloadLink>
+        </Row>
 
-                {/* Top Customers Table */}
-                <div className="bg-white p-6 overflow-hidden">
-                    <h2 className="text-xl font-bold mb-4">👑 Top Customers</h2>
-                    <table className="min-w-full text-left table-auto">
-                        <thead>
-                            <tr>
-                                <th className="py-2 px-4">Customer</th>
-                                <th className="py-2 px-4">Total Spent</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {topCustomers.map((customer, index) => (
-                                <tr key={index} className="border-b">
-                                    <td className="py-2 px-4">{customer.name}</td>
-                                    <td className="py-2 px-4">${Number(customer.total_spent).toFixed(2)}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+        {/* Sales Overview */}
+        <Row gutter={[16, 16]} className="mb-6">
+          <Col xs={24} sm={12} md={6}>
+            <Card bordered={false} className="h-full">
+              <Statistic
+                title="Total Sales"
+                value={totalSales}
+                prefix={<ShoppingOutlined />}
+                valueStyle={{ color: '#1890ff' }}
+              />
+            </Card>
+          </Col>
+          <Col xs={24} sm={12} md={6}>
+            <Card bordered={false} className="h-full">
+              <Statistic
+                title="Total Revenue"
+                value={totalRevenue}
+                precision={2}
+                prefix={<DollarOutlined />}
+                suffix="DH"
+                valueStyle={{ color: '#3f8600' }}
+              />
+            </Card>
+          </Col>
+          <Col xs={24} md={12}>
+            <Card bordered={false} title="Monthly Revenue" className="h-full">
+              <div className="max-h-48 overflow-auto">
+                <Table
+                  dataSource={monthlyRevenue.map((data, index) => ({
+                    key: index,
+                    month: `Month ${data.month}`,
+                    total: data.total
+                  }))}
+                  columns={[
+                    { title: 'Month', dataIndex: 'month', key: 'month' },
+                    { 
+                      title: 'Revenue', 
+                      dataIndex: 'total', 
+                      key: 'total',
+                      align: 'right',
+                      render: (value) => `${Number(value).toFixed(2)} DH`
+                    }
+                  ]}
+                  pagination={false}
+                  size="small"
+                />
+              </div>
+            </Card>
+          </Col>
+        </Row>
 
-                {/* Doughnut Chart for Top Customers' Spending */}
-                <div className="bg-white p-6 overflow-hidden w-50 md:w-1/2 lg:w-1/3 mx-auto">
-                    <h2 className="text-xl font-bold mb-4">💰 Top Customers Spending</h2>
-                    <Chart
-                        type="pie"
-                        data={{
-                            labels: topCustomerNames,
-                            datasets: [{
-                                data: topCustomerData,
-                                backgroundColor: productColors.slice(0, topCustomerNames.length),
-                            }]
-                        }}
-                    />
-                </div>
+        {/* Charts & Tables */}
+        <Row gutter={[16, 16]}>
+          {/* Best-Selling Products Chart */}
+          <Col xs={24} lg={12}>
+            <Card 
+              title={
+                <Space>
+                  <FireOutlined style={{ color: '#ff4d4f' }} />
+                  Best-Selling Products
+                </Space>
+              } 
+              bordered={false}
+              className="h-full"
+            >
+              <div className="w-full max-w-md mx-auto">
+                <Chart
+                  type="doughnut"
+                  data={{
+                    labels: bestProductLabels,
+                    datasets: [{
+                      data: bestProductData,
+                      backgroundColor: productColors.slice(0, bestProductLabels.length),
+                    }]
+                  }}
+                />
+              </div>
+            </Card>
+          </Col>
 
-                {/* Recent Orders */}
-                <div className="bg-white p-6 overflow-hidden">
-                    <h2 className="text-xl font-bold mb-4">🛒 Recent Orders</h2>
-                    <table className="min-w-full text-left table-auto">
-                        <thead>
-                            <tr>
-                                <th className="py-2 px-4">Order ID</th>
-                                <th className="py-2 px-4">Customer ID</th>
-                                <th className="py-2 px-4">Total</th>
-                                <th className="py-2 px-4">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {recentOrders.map((order, index) => (
-                                <tr key={index} className="border-b">
-                                    <td className="py-2 px-4">{order.id}</td>
-                                    <td className="py-2 px-4">{order.user_id}</td>
-                                    <td className="py-2 px-4">${Number(order.total_price).toFixed(2)}</td>
-                                    <td className="py-2 px-4">{order.status}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </AdminLayout>
-    );
+          {/* Top Customers Chart */}
+          <Col xs={24} lg={12}>
+            <Card 
+              title={
+                <Space>
+                  <CrownOutlined style={{ color: '#faad14' }} />
+                  Top Customers Spending
+                </Space>
+              } 
+              bordered={false}
+              className="h-full"
+            >
+              <div className="w-full max-w-md mx-auto">
+                <Chart
+                  type="pie"
+                  data={{
+                    labels: topCustomerNames,
+                    datasets: [{
+                      data: topCustomerData,
+                      backgroundColor: productColors.slice(0, topCustomerNames.length),
+                    }]
+                  }}
+                />
+              </div>
+            </Card>
+          </Col>
+
+          {/* Top Customers Table */}
+          <Col xs={24} lg={12}>
+            <Card 
+              title={
+                <Space>
+                  <CrownOutlined style={{ color: '#faad14' }} />
+                  Top Customers
+                </Space>
+              } 
+              bordered={false}
+              className="h-full"
+            >
+              <Table 
+                dataSource={topCustomers.map((customer, index) => ({
+                  key: index,
+                  ...customer
+                }))}
+                columns={topCustomersColumns}
+                pagination={false}
+              />
+            </Card>
+          </Col>
+
+          {/* Recent Orders Table */}
+          <Col xs={24} lg={12}>
+            <Card 
+              title={
+                <Space>
+                  <ShoppingCartOutlined style={{ color: '#1890ff' }} />
+                  Recent Orders
+                </Space>
+              } 
+              bordered={false}
+            >
+              <Table
+                dataSource={recentOrders.map((order, index) => ({
+                  key: index,
+                  ...order
+                }))}
+                columns={recentOrdersColumns}
+                pagination={{ pageSize: 5 }}
+              />
+            </Card>
+          </Col>
+        </Row>
+      </div>
+    </AdminLayout>
+  );
 }

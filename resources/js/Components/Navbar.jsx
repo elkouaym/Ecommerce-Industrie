@@ -12,15 +12,6 @@ const Navbar = ({ user }) => {
     const { categories } = usePage().props;
     const [isScrolled, setIsScrolled] = useState(false);
 
-    // useEffect(() => {
-    //   const handleScroll = () => {
-    //     setIsScrolled(window.scrollY > 50);
-    //   };
-
-    //   window.addEventListener("scroll", handleScroll);
-    //   return () => window.removeEventListener("scroll", handleScroll);
-    // }, []);
-
     
 
     return (
@@ -96,7 +87,7 @@ const Navbar = ({ user }) => {
               </a>
               <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
                 {categories.map((category) => (
-                  <li key={category.id} className="hover:border-y-4 border-indigo-400 p-2">
+                  <li key={category.id} className="hover:border-l-4 border-indigo-400 p-2">
                     <a
                       className="dropdown-item"
                       role="button"
@@ -182,6 +173,13 @@ const Navbar = ({ user }) => {
                       className="block px-4 py-2 w-full text-left text-gray-700 hover:bg-gray-100"
                     >
                       Profil
+                    </Link>
+                    <Link
+                      href="/orders"
+                      as="button"
+                      className="block px-4 py-2 w-full text-left text-gray-700 hover:bg-gray-100"
+                    >
+                      Orders
                     </Link>
                     <Link
                       href={route("logout")}

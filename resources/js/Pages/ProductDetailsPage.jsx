@@ -128,7 +128,7 @@ const ProductDetails = ({ product, reviews, avgRating, in_stock, auth }) => {
                             <img
                                 src={`/storage/${product.image}`}
                                 alt={product.name}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full "
                             />
                         </div>
                         
