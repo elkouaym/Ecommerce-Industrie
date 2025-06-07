@@ -115,7 +115,7 @@ const Contact = ({user,auth}) => {
                     </div>
                     <div>
                       <h6 className="mb-0">Address</h6>
-                      <p className="mb-0">123 Business Avenue, Suite 100<br />New York, NY 10001</p>
+                      <p className="mb-0">01 BD LAGHOTA RESIDENCE AL YASMINE N B 100<br />SIDI MOUMEN, CASABLANCA</p>
                     </div>
                   </div>
 
@@ -125,7 +125,8 @@ const Contact = ({user,auth}) => {
                     </div>
                     <div>
                       <h6 className="mb-0">Phone</h6>
-                      <p className="mb-0">+1 (555) 123-4567</p>
+                      <p className="mb-0">+212 6 66 50 40 70</p>
+                      <p className="mb-0">+212 5 22 72 94 54</p>
                     </div>
                   </div>
 
@@ -135,7 +136,7 @@ const Contact = ({user,auth}) => {
                     </div>
                     <div>
                       <h6 className="mb-0">Email</h6>
-                      <p className="mb-0">contact@company.com</p>
+                      <p className="mb-0">F5cindustrie@gmail.com</p>
                     </div>
                   </div>
 

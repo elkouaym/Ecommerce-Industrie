@@ -226,7 +226,7 @@ export default function Dashboard(props) {
   // Modern Stat Card component
   const StatCard = ({ data }) => {
     const formattedCount = data.isCurrency 
-      ? `$${Number(data.count).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` 
+      ? `${Number(data.count).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} DH` 
       : data.count;
       
     return (
@@ -430,7 +430,7 @@ export default function Dashboard(props) {
                         <span className="font-medium text-gray-800">{customer.name}</span>
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-right font-medium text-gray-800">${Number(customer.total_spent).toFixed(2)}</td>
+                    <td className="py-3 px-4 text-right font-medium text-gray-800">{Number(customer.total_spent).toFixed(2)} DH</td>
                   </tr>
                 ))}
               </tbody>
@@ -446,11 +446,7 @@ export default function Dashboard(props) {
         </div>
 
         {/* Recent Orders */}
-<<<<<<< HEAD
         <div className="bg-white p-6 rounded-xl  border border-gray-100">
-=======
-        <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
->>>>>>> 8fc1ab6173e6d3abd4c169a2c4d725b87e3046b2
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-800">Recent Orders</h3>
@@ -477,7 +473,7 @@ export default function Dashboard(props) {
                   <tr key={index} className={`${index !== recentOrders.length - 1 ? 'border-b border-gray-100' : ''} hover:bg-gray-50`}>
                     <td className="py-3 px-4 font-medium text-gray-800">#{order.id}</td>
                     <td className="py-3 px-4 text-gray-600">ID: {order.user_id}</td>
-                    <td className="py-3 px-4 text-right font-medium text-gray-800">${Number(order.total_price).toFixed(2)}</td>
+                    <td className="py-3 px-4 text-right font-medium text-gray-800">{Number(order.total_price).toFixed(2)} DH</td>
                     <td className="py-3 px-4 text-right">
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${
                         order.status === 'completed' ? 'bg-green-100 text-green-800' : 

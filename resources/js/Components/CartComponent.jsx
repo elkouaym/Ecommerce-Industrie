@@ -71,7 +71,7 @@ const CartComponent = () => {
                                             />
                                             <span className="fw-semibold">{item.name}</span>
                                         </td>
-                                        <td className="text-success fw-bold">${item.price}</td>
+                                        <td className="text-success fw-bold">{item.price} DH</td>
                                         <td className="d-flex align-items-center justify-content-center gap-3">
                                             <button onClick={() => handleQuantityChange(item, item.quantity - 1)} className="btn btn-outline-secondary">
                                                 <Minus size={16} />
@@ -99,20 +99,20 @@ const CartComponent = () => {
                             <h5 className="card-title mb-4">Order Summary</h5>
                             <div className="d-flex justify-content-between mb-3">
                                 <span>Subtotal</span>
-                                <span>${total.toFixed(2)}</span>
+                                <span>{total.toFixed(2)} DH</span>
                             </div>
                             <div className="d-flex justify-content-between mb-3">
                                 <span>Shipping</span>
-                                <span>$10.00</span>
+                                <span>10.00 DH</span>
                             </div>
                             <div className="d-flex justify-content-between mb-3">
                                 <span>Tax</span>
-                                <span>$20.00</span>
+                                <span>20.00 DH</span>
                             </div>
                             <hr />
                             <div className="d-flex justify-content-between mb-4">
                                 <strong>Total</strong>
-                                <strong>${(total + 10 + 20).toFixed(2)}</strong>
+                                <strong>{(total + 10 + 20).toFixed(2)} DH</strong>
                             </div>
                             <button className="btn btn-primary w-100" onClick={handleCheckout}>Proceed to Checkout</button>
                         </div>

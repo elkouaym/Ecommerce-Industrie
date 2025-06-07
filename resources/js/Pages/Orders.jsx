@@ -32,7 +32,7 @@ const OrdersIndex = ({ orders, auth }) => {
   return (
     <Authenticated user={auth.user}>
       <Head title="Your Orders" />
-      <div className="max-w-7xl mx-auto  mt-24 px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl h-screen mx-auto  mt-24 px-4 sm:px-6 lg:px-8 py-12">
         {/* Breadcrumb */}
         <nav className="flex mb-8 text-sm text-gray-500">
           <Link href="/" className="hover:text-gray-900">Home</Link>

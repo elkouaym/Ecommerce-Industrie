@@ -111,6 +111,7 @@ import {
   Search
 } from "lucide-react";
 import UserDropdown from "@/Components/UserDropdown";
+import img from '../Assest/logo.png';
 
 const AdminLayout = ({ children, auth }) => {
   const [isCollapsed, setIsCollapsed] = useState(true);
@@ -251,21 +252,6 @@ const AdminLayout = ({ children, auth }) => {
               Reports & Analytics
             </MenuItem>
 
-            <div className="mt-auto"></div>
-
-            <MenuItem
-              icon={<LogOut size={20} />}
-              className="mt-8 text-red-500"
-            >
-              <Link
-                href={route("admin.logout")}
-                method="post"
-                as="button"
-                className="w-full text-left"
-              >
-                Logout
-              </Link>
-            </MenuItem>
           </Menu>
         </Sidebar>
       </div>
@@ -286,14 +272,7 @@ const AdminLayout = ({ children, auth }) => {
               
             </div>
               <div className="relative hidden md:block">
-                <input
-                  type="text"
-                  placeholder="Search..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-4 py-2 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white w-64 transition-all"
-                />
-                <Search size={18} className="absolute left-3 top-2.5 text-gray-500" />
+                <img src={img} alt="logo" className="w-28" />
               </div>
 
             <div className="flex items-center gap-4">

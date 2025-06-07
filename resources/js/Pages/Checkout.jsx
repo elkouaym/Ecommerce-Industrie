@@ -147,11 +147,7 @@ const Checkout = ({auth}) => {
         // Limit to 16 digits
         const limited = cleaned.substring(0, 16);
         // Format with spaces every 4 digits
-<<<<<<< HEAD
         const formatted = limited.replace(/(\d{4})(?=\d)/g, "$1 ");
-=======
-        const formatted = limited.replace(/(\d{4})(?=\d)/g, "1 DH ");
->>>>>>> 8fc1ab6173e6d3abd4c169a2c4d725b87e3046b2
         return formatted;
       };
     

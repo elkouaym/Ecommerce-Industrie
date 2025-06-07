@@ -150,7 +150,7 @@ const ProductDetails = ({ product, reviews, avgRating, in_stock, auth }) => {
                                 <div className="h-px bg-gray-200 my-4"></div>
                                 
                                 <div className="text-3xl font-bold text-indigo-600 mb-2">
-                                    ${product.price}
+                                    {product.price} DH
                                 </div>
                                 
                                 <div className="flex items-center mb-4">

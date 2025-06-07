@@ -60,6 +60,7 @@ class Product extends Model
     {
         return $this->hasMany(Review::class);
     }
+    
     public function avgRating()
     {
         $avg = $this->reviews()->avg('rating');

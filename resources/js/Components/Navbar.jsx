@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import { ShoppingCart, Heart, User, Menu, X, Search, Check,HelpCircle,  Facebook, Twitter, Instagram,  } from "lucide-react";
 import { useSelector } from "react-redux";
+import logo from '../Assest/logo2.png';
 
 const Navbar = ({ user }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -22,10 +23,10 @@ const Navbar = ({ user }) => {
   {/* <div className={` h-[50px] text-sm text-white  py-2 transition-all duration-300 ${isScrolled ? "bg-black shadow-md" : "bg-black opacity-60"}`}> */}
     <div className="mx-auto flex flex-wrap justify-between items-center mt-1 px-4">
       <p className="flex items-center gap-2">
-        📞 +212 600000000 | ✉ contactF5C@ecommerce.com
+        📞 +212 6 66 50 40 07 | ✉ F5cindustrie@gmail.com
       </p>
       <p className="flex items-center gap-2">
-        <Check /> Livraison gratuite à partir de 500 DH
+        <Check /> Livraison gratuite à partir de 900 DH
       </p>
       <p className="flex items-center gap-2">
         <Facebook />
@@ -49,7 +50,8 @@ const Navbar = ({ user }) => {
           href="/"
           className="fs-4 font-bold text-gray-800 navbar-brand p-3"
         >
-          <i>F5C INDUSTRIE</i>
+          {/* <i>F5C INDUSTRIE</i> */}
+          <img src={logo} alt="logo" className="w-48" />
         </Link>
 
         {/* Desktop Nav */}
@@ -73,6 +75,7 @@ const Navbar = ({ user }) => {
                   <span className="absolute left-0 bottom-0 w-0 h-1 bg-indigo-500 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
             </li>
+            
             <li className="nav-item dropdown ">
               <a
                 className="nav-link  dropdown-toggle text-black"
@@ -99,6 +102,7 @@ const Navbar = ({ user }) => {
                 ))}
               </ul>
             </li>
+
             <li className="nav-item group relative">
                 <Link
                   href="/orders"
@@ -250,24 +254,27 @@ const Navbar = ({ user }) => {
   </nav>
 
   {/* Search Modal */}
-  {isSearchOpen && (
-    <div
-      className="fixed top-0 left-0 w-full h-full bg-white flex flex-col justify-center items-center z-50"
-    >
-      <X
-        className="absolute top-3 right-3"
-        size={32}
-        role="button"
-        onClick={() => setIsSearchOpen(false)}
-      />
-      <input
-        type="text"
-        className="form-control w-3/4 text-center text-xl py-2"
-        placeholder="Rechercher..."
-        autoFocus
-      />
-    </div>
-  )}
+            {isSearchOpen && (
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex flex-col justify-center items-center z-50 animate-in fade-in duration-300">
+                    <div className="bg-white rounded-2xl p-8 w-full max-w-2xl mx-4 shadow-2xl transform animate-in zoom-in-95 duration-300">
+                        <div className="flex justify-between items-center mb-6">
+                            <h3 className="text-xl font-semibold text-gray-800">Search Products</h3>
+                            <button
+                                onClick={() => setIsSearchOpen(false)}
+                                className="p-2 rounded-full hover:bg-gray-100 transition-all duration-300"
+                            >
+                                <X className="w-6 h-6 text-gray-600" />
+                            </button>
+                        </div>
+                        <input
+                            type="text"
+                            className="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-all duration-300"
+                            placeholder="Rechercher des produits..."
+                            autoFocus
+                        />
+                    </div>
+                </div>
+            )}
 </header>
 
     );
