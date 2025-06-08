@@ -81,7 +81,7 @@ const CartComponent = () => {
                                                 <Plus size={16} />
                                             </button>
                                         </td>
-                                        <td className="fw-bold text-primary">${(item.price * item.quantity).toFixed(2)}</td>
+                                        <td className="fw-bold text-primary">{(item.price * item.quantity).toFixed(2)} DH</td>
                                         <td>
                                             <button onClick={() => dispatch(removeFromCart(item))} className="btn btn-danger">
                                                 <Trash2 size={18} />
