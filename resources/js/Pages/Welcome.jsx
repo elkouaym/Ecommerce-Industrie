@@ -1,7 +1,7 @@
 import { Link, Head } from "@inertiajs/react";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import { AuthenticatedLayout } from '@/Layouts/AuthenticatedLayout';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 
 
 export default function Welcome({ auth, products, phpVersion }) {
