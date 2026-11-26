@@ -12,7 +12,6 @@ import { incrementCartCount } from '@/features/cart/cartCounterSlice';
 import { addToWishlist, removeFromWishlist } from '@/features/wishlist/wishSlice';
 import { incrementWishCount } from '@/features/wishlist/wishCounterSlice';
 import { useState } from 'react';
-import Testimonial from '@/Components/Testemonials';
 
 import video1 from "../Assest/Bosch_Company_Overview.mp4";
 import video2 from "../Assest/INGCO_Rotary_hammer_RH150028.mp4";
@@ -263,7 +262,7 @@ const filteredProducts = topProducts
 
       </div>
       <div data-aos="zoom-in">
-      <Testimonial/>
+      {/* Témoignages fictifs retirés (pas de faux avis). Afficher ici de vrais avis clients issus de la table reviews. */}
       </div>
 
       {/* <Features /> */}

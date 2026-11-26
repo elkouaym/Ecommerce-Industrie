@@ -30,6 +30,7 @@ class CheckoutController extends Controller
             'city' => 'required|string',
             'zip' => 'required|string',
             'cartItems' => 'required|array|min:1',
+            'terms' => 'accepted',
         ]);
     
         $cartItems = $request->input('cartItems');

@@ -14,6 +14,7 @@ export default function Register() {
         email: "",
         password: "",
         password_confirmation: "",
+        terms: false,
     });
 
     useEffect(() => {
@@ -112,6 +113,26 @@ export default function Register() {
                                 />
                                 <InputError message={errors.password_confirmation} className="mt-2" />
                             </div>
+                            <div className="mt-4">
+                                <label htmlFor="terms" className="flex items-start gap-2 text-sm text-gray-900">
+                                    <input
+                                        id="terms"
+                                        type="checkbox"
+                                        name="terms"
+                                        checked={data.terms}
+                                        onChange={(e) => setData("terms", e.target.checked)}
+                                        className="mt-1"
+                                        required
+                                    />
+                                    <span>
+                                        Je confirme avoir 18 ans ou plus et j'accepte les{" "}
+                                        <a href="/legal/terms" target="_blank" className="underline">conditions générales</a>{" "}
+                                        et la{" "}
+                                        <a href="/legal/privacy" target="_blank" className="underline">politique de confidentialité</a>.
+                                    </span>
+                                </label>
+                                <InputError message={errors.terms} className="mt-2" />
+                            </div>
                             <div className="flex justify-between items-center mt-4 gap-2">
                                 <Link
                                     href={route("login")}
@@ -133,7 +154,7 @@ export default function Register() {
                 </div>
             </div>
             <div className="flex-1 hidden lg:block">
-                <img src={img} alt="image" className="w-full h-screen brightness-70" />
+                <img src={img} alt="" className="w-full h-screen brightness-70" />
             </div>
         </div>
     );

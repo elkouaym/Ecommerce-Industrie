@@ -60,7 +60,7 @@ const Partners = () => {
           <img
             key={index}
             src={`${logo}`}
-            alt={logo.replace(".svg", "")}
+            alt={`Logo partenaire ${index + 1}`}
             className="h-12 mx-10"
             style={logoStyle}
           />

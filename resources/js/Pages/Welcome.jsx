@@ -15,7 +15,7 @@ export default function Welcome({ auth, products, phpVersion }) {
                     <div className="relative w-full max-w-2xl px-6 lg:max-w-7xl">
                         <header className="grid grid-cols-2 items-center gap-2 py-10 lg:grid-cols-3">
                             <div className="flex lg:justify-center lg:col-start-2">
-                                <img src="https://tecdn.b-cdn.net/img/logo/te-transparent-noshadows.webp" />
+                                <img src="https://tecdn.b-cdn.net/img/logo/te-transparent-noshadows.webp" alt="Logo" />
                             </div>
                             <nav className="-mx-3 flex flex-1 justify-end">
                                 {auth.user ? (

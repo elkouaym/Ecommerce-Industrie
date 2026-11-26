@@ -139,7 +139,7 @@ export default function Login({ status, canResetPassword }) {
 
       <div className=" flex-1 hidden lg:block">
         {/* {children} */}
-        <img src={img} alt="image" className="w-full h-screen brightness-70" />
+        <img src={img} alt="" className="w-full h-screen brightness-70" />
       </div>
     </div>
   );

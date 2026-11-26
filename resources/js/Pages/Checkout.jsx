@@ -19,6 +19,7 @@ const Checkout = ({auth}) => {
         city: "",
         zip: "",
         cartItems:cartItems,
+        terms: false,
     });
 
     const handleChange = (e) => {
@@ -303,7 +304,25 @@ const Checkout = ({auth}) => {
               />
             </div>
           </div>
-                        <button type="submit" className="btn btn-primary w-100" disabled={processing}>Place Order</button>
+                        <p className="small text-dark mt-3 mb-2">
+                          Prix en DH toutes taxes comprises. Aucun frais supplémentaire n'est ajouté au total affiché.
+                          Les informations de carte saisies ci-dessus ne sont ni transmises ni enregistrées.
+                        </p>
+                        <label htmlFor="checkout-terms" className="d-flex gap-2 align-items-start small text-dark mb-3">
+                          <input
+                            id="checkout-terms"
+                            type="checkbox"
+                            checked={data.terms}
+                            onChange={(e) => setData("terms", e.target.checked)}
+                            required
+                          />
+                          <span>
+                            J'accepte les <a href="/legal/terms" target="_blank">conditions générales de vente</a>,
+                            la <a href="/legal/refund" target="_blank">politique de retour</a> et la{" "}
+                            <a href="/legal/privacy" target="_blank">politique de confidentialité</a>.
+                          </span>
+                        </label>
+                        <button type="submit" className="btn btn-primary w-100" disabled={processing || !data.terms}>Place Order</button>
                     </form>
                 </div>
 

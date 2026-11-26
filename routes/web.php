@@ -32,6 +32,10 @@ Route::get('/products/{id}', [UserProductController::class, 'show'])->name('prod
 Route::get('/contact', function(){
     return Inertia::render('Contact');
 } )->name('contact');
+Route::get('/legal/{page}', function (string $page) {
+    return Inertia::render('Legal/Show', ['page' => $page]);
+})->whereIn('page', ['privacy', 'terms', 'refund', 'cookies', 'legal'])->name('legal');
+
 Route::get('/about', function(){
     return Inertia::render('About');
 } )->name('about');
